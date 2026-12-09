@@ -1,357 +1,1756 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<title>MIG STUDIO — фотоподарки с вашими фотографиями</title>
-<meta name="claude:search" content="Кликабельный прототип интернет-магазина фотоателье «Миг» из Киева: главная, каталог с поиском и фильтром, карточка подушки с вариантами и пересчётом цены, корзина, оформление заказа, услуги, фотокниги и контакты. Светлый книжный стиль, адаптивная вёрстка.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Onest:wght@400;500;700&display=swap">
-<style>
-:root{--bg:#f2f0ea;--tile:#e3e2dd;--obj:#fbfaf7;--ink:#1d1d1d;--mute:#74726c;--line:#cfccc4;--ok:#2f7a4b;--err:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--tile:#222221;--obj:#d9d7d0;--ink:#ecebe6;--mute:#8f8d87;--line:#333331;--ok:#7ccf9a;--err:#ff8a80}}
-:root[data-theme="dark"]{--bg:#151515;--tile:#222221;--obj:#d9d7d0;--ink:#ecebe6;--mute:#8f8d87;--line:#333331;--ok:#7ccf9a;--err:#ff8a80}
-*,*::before,*::after{box-sizing:inherit}
-html{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-h1:focus{outline:0}
-.serif{font-family:Cormorant,Georgia,"Times New Roman",serif;font-weight:400}
-.proto{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:6px 12px}
-header{display:flex;align-items:center;gap:32px;padding:18px 40px;border-bottom:1px solid var(--line);position:relative}
-.logo{font-size:28px}
-nav{display:flex;gap:24px;font-size:13px;flex:1}
-nav a[aria-current=page]{border-bottom:1px solid currentColor}
-.tools{display:flex;gap:16px;font-size:13px;align-items:center}
-.tools input{background:none;border:0;border-bottom:1px solid var(--ink);color:inherit;font:inherit;width:120px;padding:2px 0}
-a:hover,.lk:hover{opacity:.65}
-.burger{display:none;background:none;border:0;color:inherit;font:inherit;font-size:13px;cursor:pointer;padding:0}
-.btn{display:inline-block;padding:13px 26px;font:700 12px Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;border-radius:0;text-align:center}
-.btn.f{background:var(--ink);color:var(--bg)}
-.btn.c{background:#f2f0ea;border-color:#f2f0ea;color:#1d1d1d}
-.lk{background:none;border:0;border-bottom:1px solid currentColor;color:inherit;font:700 12px Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:0 0 2px;cursor:pointer}
-.hero{position:relative;min-height:min(80vh,720px);display:flex;align-items:flex-end;color:#f2f0ea;overflow:hidden;background:linear-gradient(115deg,#2b2b2a,#6b6a66 40%,#8c8b86 56%,#4a4946)}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.55) 0 22%,transparent 22% 30%,rgba(0,0,0,.35) 30% 38%,transparent 38%),radial-gradient(ellipse at 70% 30%,transparent 30%,rgba(0,0,0,.45))}
-.book{position:absolute;right:9%;top:14%;width:min(44vw,540px);aspect-ratio:1.3;background:#0c0c0c;transform:rotate(-17deg) skewX(-8deg);box-shadow:0 14px 0 -2px #e9e7e0,30px 40px 60px rgba(0,0,0,.55);display:grid;place-items:center;font-size:clamp(20px,3vw,38px);color:#d8d6cf}
-.hero .in{position:relative;padding:0 40px 56px;max-width:620px}
-.hero h1{font-size:clamp(40px,5vw,64px);line-height:1.02;margin:0 0 16px}
-.hero p{margin:0 0 26px;font-size:14px;color:rgba(242,240,234,.85);max-width:46ch}
-.row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.pg{padding:44px 40px 12px}
-.pg h1{font-size:clamp(36px,4.6vw,60px);line-height:1;margin:0 0 10px}
-.pg p.s{margin:0;color:var(--mute);font-size:13px;max-width:60ch}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:64px 40px 24px}
-.head h2{font-size:clamp(30px,3.6vw,46px);line-height:1;margin:0 0 8px}
-.head p{margin:0;font-size:13px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.grid.g4{grid-template-columns:repeat(4,1fr)}
-.card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;text-align:left;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
-.pic{background:var(--tile);aspect-ratio:1/1.02;display:grid;place-items:center}
-.card:hover .pic{filter:brightness(.97)}
-.cap{padding:12px 14px 16px;font-size:12px;color:var(--mute)}
-.cap b{display:block;color:var(--ink);font-weight:500;font-size:14px;line-height:1.3;margin-top:2px}
-.o{background:var(--obj);width:46%;aspect-ratio:1;box-shadow:0 18px 22px -10px rgba(0,0,0,.28)}
-.o.t1{border-radius:16% 16% 20% 20%/12%}
-.o.t2{width:34%;aspect-ratio:.9;border-radius:4px 4px 14px 14px;position:relative}
-.o.t2::after{content:"";position:absolute;right:-26%;top:20%;width:30%;height:44%;border:5px solid var(--obj);border-left:0;border-radius:0 40% 40% 0}
-.o.t3{width:52%;aspect-ratio:.8}
-.o.t4{width:56%;clip-path:polygon(30% 0,70% 0,100% 22%,86% 40%,76% 32%,76% 100%,24% 100%,24% 32%,14% 40%,0 22%);box-shadow:none}
-.o.t5{width:50%;aspect-ratio:1.2;background:repeating-linear-gradient(90deg,transparent 0 24%,var(--tile) 24% 25%),var(--obj)}
-.o.t6{width:34%;border-radius:2px}
-.o.t7{width:60%;aspect-ratio:1.25;border-radius:12px}
-.o.t8{width:42%;aspect-ratio:.8;background:#c9b79c}
-.bar{display:flex;gap:12px;padding:20px 40px;flex-wrap:wrap;align-items:center}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:none;color:var(--ink);padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;border-radius:999px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-input[type=search],input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:0;font:inherit;font-size:14px}
-.bar input,.bar select{width:auto;min-width:180px}
-.bar output{margin-left:auto;font-size:12px;color:var(--mute)}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.svc.s3{grid-template-columns:repeat(3,1fr)}
-.svc a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 20px;min-height:116px;display:flex;flex-direction:column;justify-content:space-between;font-size:21px}
-.svc a small{font:400 12px Onest,sans-serif;color:var(--mute)}
-.svc a:hover{background:var(--tile);opacity:1}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:0 40px;padding:0;list-style:none;border-top:1px solid var(--line)}
-.steps li{padding:24px 28px 0 0}.steps b{font-size:26px;display:block;margin-bottom:4px}.steps p{margin:0;color:var(--mute);font-size:13px;max-width:36ch}
-.pdp{display:grid;grid-template-columns:1.1fr 1fr;border-top:1px solid var(--line);margin-top:20px}
-.gal{border-right:1px solid var(--line)}
-.main{background:var(--tile);aspect-ratio:1;display:grid;place-items:center}
-.info{padding:12px 40px 48px}
-.info h1{font-size:clamp(32px,4vw,50px);line-height:1.05;margin:6px 0 8px}
-.meta{font-size:12px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.meta .ok{color:var(--ok)}
-.price{font-size:32px;margin-bottom:16px}.price small{font:400 12px Onest,sans-serif;color:var(--mute);margin-left:8px}
-label,.lab{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin:18px 0 8px}
-.lay{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.lay button{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:11px 4px;font:inherit;font-size:13px;cursor:pointer;line-height:1.3}
-.lay button small{display:block;color:var(--mute);font-size:11px}
-.lay button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lay button[aria-pressed=true] small{color:var(--bg);opacity:.75}
-.buy{display:flex;gap:12px;margin-top:24px}
-.qty{display:flex;border:1px solid var(--ink);align-items:stretch}
-.qty button{width:38px;border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer}
-.qty output{min-width:32px;display:grid;place-items:center;font-size:14px}
-.buy .btn{flex:1}
-.note{font-size:12px;color:var(--mute);margin:12px 0 0}
-.toast{font-size:13px;margin:12px 0 0;color:var(--ok)}
-.cl{display:grid;grid-template-columns:1fr auto;gap:0 24px;padding:0 40px}
-.line{display:grid;grid-template-columns:1fr auto auto auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.line small{display:block;color:var(--mute);font-size:12px}
-.sum{padding:24px 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.sum .t{font-size:34px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:0 40px;max-width:900px}
-.form .w{grid-column:1/-1}
-.rd{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;margin:0;font-weight:400;letter-spacing:0}
-.rd input{accent-color:var(--ink)}
-.err{color:var(--err);font-size:12px;margin:4px 0 0;min-height:1em}
-.empty{padding:40px;color:var(--mute)}
-.box{border:1px solid var(--line);padding:18px 20px;margin:0 40px 20px;max-width:900px}
-footer{margin-top:72px;border-top:1px solid var(--line);padding:30px 40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
-footer div{display:grid;gap:6px;align-content:start}
-.tel{padding:20px 40px 0;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.tel a{color:var(--ink);font-weight:500}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.grid.g4{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){
-header{padding:14px 20px;gap:14px}.logo{flex:1}.burger{display:block}.tools input{display:none}
-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;gap:0;padding:4px 20px 12px;border-bottom:1px solid var(--line);z-index:9}
-nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}
-.hero .in{padding:0 20px 40px}.book{right:-8%;top:10%;width:70vw}
-.pg,.head{padding-left:20px;padding-right:20px}.head{padding-top:48px;flex-direction:column;align-items:flex-start}.bar{padding:16px 20px}.bar output{margin-left:0}
-.grid,.grid.g4{grid-template-columns:repeat(2,1fr)}.svc,.svc.s3{grid-template-columns:repeat(2,1fr)}.steps{margin:0 20px;grid-template-columns:1fr}
-.pdp{grid-template-columns:1fr}.gal{border-right:0}.info{padding:12px 20px 40px}.lay{grid-template-columns:repeat(3,1fr)}
-.cl,.form{padding:0 20px;grid-template-columns:1fr}.line{grid-template-columns:1fr auto;row-gap:10px}.sum{padding:20px}.box{margin:0 20px 20px}.tel,footer{padding-left:20px;padding-right:20px}.empty{padding:28px 20px}}
-@media(max-width:480px){.svc,.svc.s3{grid-template-columns:1fr}.buy{flex-wrap:wrap}.buy .btn{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-:root{--bg:#f6f3ed;--tile:#ece6dc;--obj:#fffdfa;--ink:#29231e;--mute:#756d64;--line:#ded5c9;--ok:#405b49;--err:#b3261e}
-:root:not([data-theme="light"]){--bg:#f6f3ed;--tile:#ece6dc;--obj:#fffdfa;--ink:#29231e;--mute:#756d64;--line:#ded5c9;--ok:#405b49;--err:#b3261e;color-scheme:light}
-body{background:var(--bg)}
-.proto{background:#344b3d;color:#fff;font-size:11px;letter-spacing:.035em;padding:7px 12px}
-header{background:rgba(246,243,237,.96);border-color:var(--line);backdrop-filter:blur(12px)}
-header>.logo,header>nav,header>.tools,header nav a,header .tools a{color:#29231e!important;opacity:1}
-.logo{font-size:25px;letter-spacing:.025em}
-nav{gap:20px}nav a[aria-current=page]{border-color:#9c7853}
-.tools form{margin:0}.tools input{width:112px;min-width:0;padding:5px 0;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink)}
-.btn{border-color:#342d26;border-radius:2px;transition:background .2s,color .2s,transform .2s}
-.btn:hover{transform:translateY(-2px);opacity:1}.btn.f{background:#344b3d;border-color:#344b3d;color:white}.btn.f:hover{background:#26392e}
-.btn.c{background:#f6f3ed;border-color:#f6f3ed;color:#29231e}
-.hero{min-height:min(78vh,700px);align-items:center;color:#29231e;background:linear-gradient(105deg,#efe7dc 0%,#eee6db 48%,#e5d9ca 100%)}
-.hero::before{background:radial-gradient(ellipse at 75% 40%,rgba(255,255,255,.4),transparent 46%)}
-.hero .in{max-width:58%;padding:64px 0 64px 5.3vw;z-index:1}
-.hero h1{font-size:clamp(48px,6.2vw,82px);max-width:12ch;line-height:.96;letter-spacing:-.025em}
-.hero p{color:#635b52;font-size:15px;max-width:43ch}
-.book{right:8%;top:12%;width:min(43vw,560px);aspect-ratio:1.08;transform:rotate(2deg);overflow:hidden;border:12px solid #fffdfa;border-radius:3px;background:#fffdfa;box-shadow:0 34px 70px rgba(54,41,27,.2),0 8px 16px rgba(54,41,27,.12);display:block}
-.book img{display:block;width:100%;height:100%;object-fit:cover}
-.book span{position:absolute;left:0;right:0;bottom:0;padding:25px 18px 17px;background:linear-gradient(transparent,rgba(30,24,20,.72));font-size:26px;color:white;letter-spacing:.03em}
-.head{padding-top:72px}.head h2{letter-spacing:-.02em}
-.grid{border-color:var(--line)}
-.card{background:#fbfaf7;border-color:var(--line);overflow:hidden;transition:box-shadow .2s,transform .2s}
-.card:hover{opacity:1;transform:translateY(-3px);box-shadow:0 12px 28px rgba(45,35,25,.09)}
-.pic{aspect-ratio:1.08;background:#ece6dc;display:block;overflow:hidden}
-.product-photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.card:hover .product-photo{transform:scale(1.045)}
-.cap{padding:14px 15px 18px;font-size:11px;letter-spacing:.11em;text-transform:uppercase}
-.cap b{font:500 20px/1.12 Cormorant,Georgia,serif;letter-spacing:0;text-transform:none;margin-top:6px}
-.main{position:relative;overflow:hidden;aspect-ratio:1.02;background:var(--tile)}
-.main .product-photo{position:absolute;inset:0}
-.info{padding:28px 4vw 48px}
-.info h1{font-size:clamp(38px,4.6vw,60px);letter-spacing:-.02em}
-.price{color:#344b3d}
-.lay button[aria-pressed=true]{background:#344b3d}
-.svc a{background:#fbfaf7;transition:background .18s}
-.svc a:hover{background:#eee6dc}
-.book-feature{display:grid;grid-template-columns:1.1fr .9fr;max-width:1240px;margin:12px 40px 0;background:#eee7dc;overflow:hidden}
-.book-feature img{display:block;width:100%;height:100%;min-height:310px;object-fit:cover}
-.book-copy{padding:clamp(24px,5vw,64px);align-self:center}
-.book-copy h2{font-size:clamp(32px,4vw,48px);line-height:1.02;margin:0 0 12px}
-.book-copy p{color:#635b52;max-width:38ch;margin:0}
-.steps li{padding-top:25px}.steps b{color:#344b3d;font-size:28px}
-footer{background:#f0ece5;border-color:var(--line);margin-top:88px}
-@media(max-width:900px){.hero{min-height:620px;align-items:flex-end}.hero .in{max-width:75%;padding:0 20px 36px}.hero h1{font-size:clamp(43px,9vw,64px);max-width:13ch}.book{right:-4%;top:7%;width:58vw;height:45vw;max-height:310px;border-width:8px}.hero p{max-width:37ch}}
-@media(max-width:600px){.hero{min-height:690px;align-items:flex-end}.book{width:72vw;height:58vw;right:8%;top:8%}.hero .in{max-width:100%;padding:0 20px 34px}.hero h1{font-size:46px}.hero p{font-size:14px;max-width:40ch}.head{padding-top:54px}.cap b{font-size:18px}.info{padding-top:18px}}
-@media(max-width:700px){.book-feature{grid-template-columns:1fr;margin:10px 20px 0}.book-feature img{min-height:0;aspect-ratio:1.25}.book-copy{padding:28px 24px}}
-
-/* MIG STUDIO refresh: warm photo-studio identity inspired by the supplied reference. */
-:root{--bg:#f8f9ff;--tile:#eef3fb;--obj:#fff;--ink:#0b1c30;--mute:#526176;--line:#e0e6f0;--ok:#2f7a4b;--err:#b3261e;color-scheme:light}
-body{background:var(--bg);color:var(--ink)}
-.proto{background:#fff7df;color:#8b5200;font-size:9px;line-height:1.2;letter-spacing:.025em;padding:3px 12px}
-header{position:sticky;top:0;z-index:30;display:block;padding:0;background:#fff;border:0;box-shadow:0 2px 12px rgba(11,28,48,.08);backdrop-filter:blur(16px)}
-.brandbar{min-height:64px;padding:8px clamp(20px,5vw,72px);background:#f59e0b;color:#0b1c30;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand-mark{width:48px;height:48px;border:2px solid #0b1c30;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:700;letter-spacing:-.09em}
-.brand-name{display:grid;line-height:1.05}.brand-name b{font-size:23px;letter-spacing:-.04em}.brand-name small{font-size:10px;font-weight:700;letter-spacing:.1em;margin-top:4px}
-.brand-meta{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.2vw,30px);font-size:13px;font-weight:700}
-.brand-meta span,.brand-meta a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.brand-meta a{color:inherit}.brand-meta svg{width:18px;height:18px;flex:none}
-.telegram{padding:10px 17px;background:#0b1c30;color:#fff!important;border-radius:12px}
-.navrow{min-height:52px;padding:6px clamp(20px,5vw,72px);display:flex;align-items:center;gap:24px;background:#fff}
-nav{display:flex;align-items:center;gap:clamp(14px,2.1vw,30px);flex:1;font-size:14px;font-weight:700;color:#0b1c30}
-nav a{white-space:nowrap}.tools{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700;color:#0b1c30}
-.tools>a:not(.quick-order){white-space:nowrap}.tools input{width:95px;border-color:#dce3ee;color:#0b1c30}
-.quick-order{display:inline-flex;align-items:center;gap:8px;padding:12px 19px;border-radius:14px;background:#f59e0b;color:#573500!important;white-space:nowrap;box-shadow:0 3px 8px rgba(11,28,48,.08)}
-.burger{color:#0b1c30;border:0;font-size:14px;font-weight:700}
-.intro-hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(115deg,#f8f9ff 0%,#f4f7ff 51%,#fff9e9 100%);padding:clamp(48px,7vw,92px) clamp(20px,5vw,72px) clamp(56px,8vw,100px);min-height:620px;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);align-items:center;gap:clamp(38px,5vw,76px)}
-.intro-hero:before,.intro-hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(1px);pointer-events:none}
-.intro-hero:before{width:440px;height:440px;right:4%;top:-210px;background:rgba(255,190,68,.18)}
-.intro-hero:after{width:360px;height:360px;left:-220px;bottom:-210px;background:rgba(174,214,255,.35)}
-.hero-copy{position:relative;z-index:2;max-width:690px}
-.hero-badge{display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#fff1c7;color:#bd6800;padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:26px}
-.hero-badge:before{content:"";width:9px;height:9px;border-radius:50%;background:#f6b842;box-shadow:0 0 0 4px rgba(245,158,11,.14)}
-.intro-hero h1{font:700 clamp(42px,5vw,68px)/.99 Onest,system-ui,sans-serif;letter-spacing:-.045em;color:#111a31;max-width:13ch;margin:0 0 22px}
-.intro-hero p{max-width:54ch;font-size:clamp(15px,1.35vw,18px);line-height:1.75;color:#526176;margin:0 0 30px}
-.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.hero-actions .btn{padding:16px 23px;border-radius:15px;text-transform:none;letter-spacing:0;font-size:15px;box-shadow:0 4px 12px rgba(11,28,48,.08)}
-.hero-actions .btn.f{background:#f59e0b;border-color:#f59e0b;color:#573500}.hero-actions .btn.f:hover{background:#e88d00}
-.hero-actions .btn.secondary{background:white;border-color:#fff;color:#0b1c30}
-.hero-note{display:flex;gap:18px;flex-wrap:wrap;margin-top:25px;color:#66758b;font-size:12px;font-weight:600}
-.hero-note span{display:inline-flex;align-items:center;gap:7px}.hero-note i{width:7px;height:7px;border-radius:50%;background:#43936b}
-.hero-visual{position:relative;min-height:480px;display:flex;align-items:center;justify-content:center}
-.hero-photo-frame{width:min(100%,620px);height:clamp(370px,41vw,540px);padding:14px;border-radius:30px;background:white;box-shadow:0 30px 75px rgba(20,35,58,.15);transform:rotate(1.2deg)}
-.hero-photo-frame img{width:100%;height:100%;display:block;object-fit:cover;border-radius:22px}
-.hero-float{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 15px;background:white;border:1px solid rgba(11,28,48,.04);border-radius:18px;box-shadow:0 16px 38px rgba(11,28,48,.14);z-index:3}
-.hero-float img{width:62px;height:62px;object-fit:cover;border-radius:13px;flex:none}
-.hero-float span{display:block;color:#526176;font-size:13px;line-height:1.35}.hero-float b{display:block;color:#0b1c30;font-size:14px;margin-bottom:3px}
-.hero-float.mug{right:-3%;top:4%}.hero-float.photo{left:-5%;bottom:2%}
-.head{padding-top:74px}.head h2{font-family:Onest,system-ui,sans-serif;font-weight:700;color:#111a31}
-.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border:0}
-.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{border:1px solid #e5eaf2;border-radius:22px;background:white;overflow:hidden;box-shadow:0 5px 16px rgba(11,28,48,.035)}
-.pic{aspect-ratio:1.12;background:#eef3fb}
-.cap{padding:16px 18px 20px;color:#7c8798}.cap b{font:600 20px/1.2 Onest,system-ui,sans-serif;color:#0b1c30}
-.steps{border:0;gap:18px}.steps li{background:white;border:1px solid #e5eaf2;border-radius:20px;padding:24px;box-shadow:0 5px 16px rgba(11,28,48,.035)}
-.steps b{color:#bd6800!important}.svc{gap:14px;border:0}.svc a{border:1px solid #e5eaf2;border-radius:18px;background:white;min-height:124px}.svc a:hover{background:#fff8e8}
-.price{color:#bd6800}.lay button[aria-pressed=true]{background:#f59e0b;color:#573500}.lay button[aria-pressed=true] small{color:#573500}
-.btn{border-radius:12px}.btn.f{background:#f59e0b;border-color:#f59e0b;color:#573500}.btn.f:hover{background:#e88d00}
-.chip[aria-pressed=true]{background:#0b1c30;border-color:#0b1c30;color:#fff}
-.pdp{background:white;border:1px solid #e5eaf2;border-radius:24px;overflow:hidden;margin:24px clamp(20px,5vw,72px) 0}
-.gal{border-color:#e5eaf2}.info{padding:clamp(24px,4vw,54px)}
-footer{background:#0b1c30;color:#cfdae9;border-color:#263a55;margin-top:88px;padding:38px clamp(20px,5vw,72px)}footer a{color:#eef4ff}footer .serif{color:#fff!important}
-@media(max-width:1120px){.brand-meta{gap:14px;font-size:12px}.brand-meta .generator{display:none}.navrow{gap:14px}nav{gap:14px;font-size:13px}.tools{gap:10px}.tools form{display:none}.grid.g4{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){
- .brandbar{min-height:64px;padding:8px 20px}.brand-mark{width:42px;height:42px}.brand-name b{font-size:20px}.brand-meta{font-size:12px}.brand-meta .hours{display:none}
- .navrow{min-height:60px;padding:8px 20px;justify-content:space-between;position:relative}.burger{display:block;order:-1}.tools{margin-left:auto}.tools form,.tools>a:not(.quick-order){display:none}
- nav{display:none;position:absolute;left:0;right:0;top:100%;background:white;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgba(11,28,48,.08);z-index:8}
- nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid #edf0f5}
- .intro-hero{grid-template-columns:1fr;gap:32px;padding-top:48px;min-height:unset}.hero-copy{max-width:760px}.intro-hero h1{max-width:14ch;font-size:clamp(44px,8vw,68px)}.hero-visual{min-height:420px}.hero-photo-frame{height:clamp(320px,56vw,470px);width:min(100%,690px)}.hero-float.mug{right:0}.hero-float.photo{left:0}
- .grid,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{margin:0 20px;grid-template-columns:1fr}.svc,.svc.s3{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pdp{margin:20px}.pg,.head{padding-left:20px;padding-right:20px}.head{padding-top:56px}.bar{padding-left:20px;padding-right:20px}
-}
-@media(max-width:560px){
- .brandbar{padding:8px 16px}.brand-meta{gap:10px}.brand-meta .phone span{display:none}.telegram{padding:9px 11px}.telegram span{display:none}
- .navrow{padding:8px 16px}.quick-order{padding:11px 13px;font-size:11px}.intro-hero{padding:40px 18px 52px;gap:22px}.hero-badge{font-size:9px;padding:8px 11px;margin-bottom:20px}.intro-hero h1{font-size:clamp(40px,11vw,54px)}.intro-hero p{font-size:14px;margin-bottom:22px}.hero-actions{align-items:stretch}.hero-actions .btn{width:100%;padding:14px 16px}.hero-note{gap:10px;font-size:11px}
- .hero-visual{min-height:310px}.hero-photo-frame{height:270px;padding:9px;border-radius:23px}.hero-photo-frame img{border-radius:16px}.hero-float{padding:8px 10px;gap:8px;border-radius:14px}.hero-float img{width:44px;height:44px;border-radius:10px}.hero-float b{font-size:11px}.hero-float span{font-size:10px}.hero-float.mug{right:-1%;top:0}.hero-float.photo{left:-1%;bottom:-1%}
- .grid,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pic{aspect-ratio:.92}.cap{padding:11px}.cap b{font-size:16px}.cap{font-size:9px}.svc,.svc.s3{grid-template-columns:1fr}.pdp{margin:14px;border-radius:18px}.info{padding:20px}.gal{border:0}
-}
-</style>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_standard" name="shell-type">
+  <title>Фотоательє МІГ — Мережа фотостудій у Києві</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.18s ease-out forwards;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#534434",
+            "surface-card": "#FFFFFF",
+            "surface-container-high": "#dce9ff",
+            "text-secondary": "#475569",
+            "on-primary-fixed-variant": "#653e00",
+            "on-surface": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "tertiary-container": "#ff919a",
+            "brand-amber-dark": "#D97706",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-primary-container": "#613b00",
+            "primary-container": "#f59e0b",
+            "outline-variant": "#d8c3ad",
+            "canvas-bg": "#FAFAFA",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#d3e4fe",
+            "primary-fixed": "#ffddb8",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#dae2fd",
+            "on-secondary-container": "#5c647a",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "tertiary-fixed": "#ffdadb",
+            "surface-container-lowest": "#ffffff",
+            "surface-muted": "#F1F5F9",
+            "outline": "#867461",
+            "secondary": "#565e74",
+            "shutter-sky-light": "#E0F2FE",
+            "inverse-surface": "#213145",
+            "text-muted": "#94A3B8",
+            "on-tertiary-container": "#8c0028",
+            "surface-dim": "#cbdbf5",
+            "error": "#ba1a1a",
+            "border-light": "#F1F5F9",
+            "on-tertiary-fixed": "#40000d",
+            "surface-variant": "#d3e4fe",
+            "primary": "#855300",
+            "border-subtle": "#E2E8F0",
+            "surface-tint": "#855300",
+            "tertiary": "#bc0b3b",
+            "surface": "#f8f9ff",
+            "inverse-on-surface": "#eaf1ff",
+            "background": "#f8f9ff",
+            "primary-fixed-dim": "#ffb95f",
+            "shutter-coral-light": "#FFE4E6",
+            "on-background": "#0b1c30",
+            "shutter-sky": "#38BDF8",
+            "on-primary-fixed": "#2a1700",
+            "on-tertiary-fixed-variant": "#92002a",
+            "tertiary-fixed-dim": "#ffb2b7",
+            "on-secondary-fixed-variant": "#3f465c",
+            "text-primary": "#0F172A",
+            "brand-amber-light": "#FEF3C7",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#131b2e",
+            "inverse-primary": "#ffb95f",
+            "surface-container": "#e5eeff",
+            "secondary-container": "#dae2fd"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "gutter-mobile": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            gutter: "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-sm": "0.5rem",
+            margin: "3rem"
+          },
+          fontFamily: {
+            "title-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+            "display-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "label-md": ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-sm": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          fontSize: {
+            "title-md": ["18px", { lineHeight: "26px", fontWeight: "600" }],
+            "body-lg": ["17px", { lineHeight: "28px", fontWeight: "400" }],
+            "headline-lg": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-sm": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-md": ["15px", { lineHeight: "24px", fontWeight: "400" }],
+            "display-mobile": ["32px", { lineHeight: "38px", letterSpacing: "-0.01em", fontWeight: "800" }],
+            "label-lg": ["15px", { lineHeight: "20px", fontWeight: "600" }],
+            "label-sm": ["11px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "700" }],
+            "headline-lg-mobile": ["26px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }],
+            display: ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }],
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body>
-<div class="proto">Прототип сайта · каталог работает в браузере · реальные заказы пока не отправляются</div>
-<header>
-<div class="brandbar">
-<a class="brand" href="#home" aria-label="MIG Фотоателье — на главную"><span class="brand-mark">MIG</span><span class="brand-name"><b>MIG</b><small>ФОТОАТЕЛЬЕ</small></span></a>
-<div class="brand-meta">
-<span class="hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пн–Пт 9:00–18:00</span>
-<span class="generator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 2-3 8h7l-6 12 1-9H6l7-11z"/></svg>Работаем с генераторами</span>
-<a class="phone" href="tel:+380443327072"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.3 10a16 16 0 0 0 6 6l1.5-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.4 2.7z"/></svg><span>+380 44 332 70 72</span></a>
-<a class="telegram" href="#contacts"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 3.4 18.6 20c-.2 1.2-.9 1.5-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.7-8.8c.4-.4-.1-.6-.6-.2L5.5 13.1.4 11.5c-1.1-.3-1.1-1 .2-1.5L20.5 2c.9-.3 1.7.2 1.3 1.4z"/></svg><span>Telegram</span></a>
-</div>
-</div>
-<div class="navrow">
-<button class="burger" id="bg" aria-expanded="false" aria-controls="nav">☰ <span class="burger-label">Меню</span></button>
-<nav id="nav" aria-label="Основная навигация">
-<a href="#catalog" data-t="gift">Фотоподарки⌄</a><a href="#services" data-r="services">Фотоуслуги⌄</a><a href="#services">Полиграфия и сервис⌄</a><a href="#home">О нас</a><a href="#contacts" data-r="contacts">Локации / Контакты</a>
-</nav>
-<div class="tools">
-<form id="sf" role="search"><input type="search" id="sq" placeholder="Поиск" aria-label="Поиск по каталогу"></form>
-<a href="#cart" id="cartlink">Корзина (0)</a>
-<a class="quick-order" href="#catalog">⚡ Быстрый заказ</a>
-</div>
-</div>
-</header>
-<main id="app" tabindex="-1"></main>
-<footer>
-<div><span class="serif" style="font-size:22px;color:var(--ink)">MIG STUDIO</span><span>Фотоателье в Киеве</span><a href="https://www.instagram.com/fotoateliemig/">Instagram</a></div>
-<div><a href="#catalog">Каталог</a><a href="#services">Фотоуслуги</a><a href="https://mig-studio.com.ua/index/dostavka_i_oplata/0-378">Доставка и оплата</a></div>
-<div><a href="#contacts">Контакты</a><a href="https://mig-studio.com.ua/index/0-887">Политика конфиденциальности</a><a href="https://mig-studio.com.ua/">Текущий сайт</a></div>
-</footer>
-<script>
-(function(){
-var B="https://mig-studio.com.ua/",$=function(s){return document.querySelector(s)},app=$("#app");
-var PHOTO={"1635":["photo-album.jpg","Открытая фотокнига с семейными фотографиями"],"1955":["printed-album.jpg","Печатные фотографии и камера"],"1634":["mug-studio.jpg","Керамическая кружка в светлой студии"],"1393":["white-mug.jpg","Белая керамическая кружка"],"1633":["photobook-open.jpg","Разворот фотокниги с фотографиями"],"1636":["shirts.jpg","Ряд белых футболок на деревянных вешалках"],"1644":["printed-album.jpg","Печатные фотографии и камера"],"1646":["photo-album.jpg","Коллекция памятных снимков"],"1637":["printed-album.jpg","Печатные фотографии"],"1590":["photobook-open.jpg","Фотография в печатном альбоме"],"1653":["photo-album.jpg","Фотокнига на светлом фоне"],"1649":["printed-album.jpg","Печатные фотографии на столе"],"1645":["photo-album.jpg","Семейные фотографии в альбоме"],"1647":["photobook-open.jpg","Разворот фотокниги"]};
-var P=[[1635,"Подушки с фотографиями","Подушки","fotopodushka",580],[1955,"Подушки с пайетками","Подушки","podushka-payetka"],[1634,"Кружка Хамелеон","Кружки","chameleon_mug"],[1393,"Кружки белые и цветные","Кружки","kruzhka-s-foto"],[1633,"Фотопечать на холсте","Холсты","print-na-holste"],[1636,"Футболки с принтами","Футболки","futbolki-s-printami"],[1644,"Пазлы с фото","Пазлы","pazl"],[1646,"Наборы магнитов","Магниты","nabori_magnitov"],[1637,"Фотомагниты","Магниты","fotomagnit"],[1590,"Коврик для мыши","Аксессуары","kovrik-s-foto"],[1653,"Фото на дереве","Дерево","cvetnoe-foto-na-dereve"],[1649,"Календарь с фото","Календари","kalendar-s-foto"],[1645,"Фотокалендарь на магните","Календари","fotokalendar-magnit"],[1647,"Кристаллы с фото","Кристаллы","kristally-s-foto"]];
-var SH=[["Метроград (Бессарабка)","metrograd/0-969"],["Левобережная","kontakty_levoberezna/0-910"],["Шулявская","shuljavskaja/0-893"],["Золотые Ворота","franko/0-961"],["Лукьяновская","kontakty_fotoatele_lukjanovskaja/0-3"],["Троещина","kontakty_troesshina/0-928"]];
-var SV=[["Фото на документы","Паспорт, виза, права","foto_na_dokumenty/0-190"],["Печать фото","Лаборатория","pechat_foto/0-69"],["Реставрация","Старые снимки","restavracija_fotografij/0-63"],["Оцифровка видео","DVD и MP4","ocifrovka_video_v_dvd_ocifrovka_videokasset_v_kieve/0-101"],["Сканирование","Документы и фото","skanirovanie/0-454"],["Фотосъёмка","Портрет, свадьба, предметы","fotosemka/0-164"],["Ламинирование","Документы","laminirovanie/0-458"],["Фото на памятник","Керамика и металл","fotokeramika/0-163"],["Дизайнерские услуги","Коллаж, фотомонтаж","dizajnerskie_uslugi/0-55"],["Широкоформатная печать","А2, А1, А0","shirokoformatnaja_fotopechat/0-898"],["Фотоальбомы","","fotoalbomy/0-950"],["Фоторамки","","fotoramki/0-949"]];
-var SZ=[["35х35 см. Одностороняя белая",0],["35х35 Двухстороняя",100],["40х40 Односторонняя белая",50],["40х40 Двухсторонняя",170],["40х40 Односторонняя синяя",50],["40х40 Односторонняя красная",50],["40х40 Односторонняя бежевая",50],["40х40 Односторонняя черная",50],["40х40 Односторонняя фиолетовая",50],["40х40 Односторонняя желтая",50],["40х40 Односторонняя салатовая",50],["40х40 Односторонняя розовая",50],["45х45 см. Красная с Укр. орнаментом",5]];
-var LY=[["1 фото",0,""],["1М",0,"из 4 фото"],["2М",0,"из 9 фото"],["3М",0,"из 16 фото"],["4М",60],["5М",55],["6М",45],["7М",50],["8М",60],["9М",60],["10М",65],["11М",50],["12М",80]];
-var TY=["Подушки","Кружки","Холсты","Футболки","Пазлы","Магниты","Аксессуары","Дерево","Календари","Кристаллы"],SHP=["t1","t1","t2","t2","t3","t4","t5","t6","t6","t7","t8","t3","t6","t6"];
-var cart=[],last=null,cat={t:"",q:"",s:"a"};
-try{cart=JSON.parse(localStorage.getItem("mig_cart")||"[]")}catch(e){cart=[]}
-function save(){try{localStorage.setItem("mig_cart",JSON.stringify(cart))}catch(e){}$("#cartlink").textContent="Корзина ("+cart.reduce(function(a,l){return a+l.qty},0)+")"}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function rub(n){return n.toLocaleString("ru-RU")+" грн"}
-function url(p){return B+"shop/"+p[0]+"/desc/"+p[3]}
-function photo(p,cls){var x=PHOTO[p[0]]||PHOTO["1635"];return'<img class="product-photo '+(cls||'')+'" src="assets/'+x[0]+'" alt="'+x[1]+'" loading="lazy">'}
-function card(p,i){return'<a class="card" href="#product-'+p[0]+'"><div class="pic">'+photo(p,'')+'</div><div class="cap">'+p[2]+'<b>'+p[1]+'</b>'+(p[4]?"от "+rub(p[4]):"Цена на странице товара")+'</div></a>'}
-function pgHead(t,s){return'<div class="pg"><h1 class="serif" tabindex="-1" id="h1">'+t+'</h1>'+(s?'<p class="s">'+s+'</p>':"")+'</div>'}
-function sec(t,s,a){return'<div class="head"><div><h2 class="serif">'+t+'</h2>'+(s?'<p>'+s+'</p>':"")+'</div>'+(a||"")+'</div>'}
-var V={};
-V.home=function(){return'<section class="intro-hero"><div class="hero-copy"><div class="hero-badge">Сеть экспресс-фотоателье Киева · 6 локаций</div><h1 tabindex="-1" id="h1">Фотоуслуги и фотоподарки в Киеве</h1><p>Фото на документы за 5–10 минут, печать снимков, фотоподарки и бережная реставрация. Выберите ближайшее фотоателье или оформите заказ онлайн с доставкой по Украине.</p><div class="hero-actions"><a class="btn f" href="#catalog">Заказать онлайн</a><a class="btn secondary" href="#contacts">Найти ближайшую студию</a></div><div class="hero-note"><span><i></i> Фото на документы за 5–10 минут</span><span><i></i> 6 студий рядом с метро</span></div></div><div class="hero-visual"><div class="hero-photo-frame"><img src="assets/photo-album.jpg" alt="Фотокнига с памятными семейными снимками"></div><div class="hero-float mug"><img src="assets/mug-studio.jpg" alt="Кружка с фотографией"><span><b>Кружка-хамелеон</b>Фото проявляется при нагревании</span></div><div class="hero-float photo"><img src="assets/printed-album.jpg" alt="Печатные фотографии"><span><b>Печать фотографий</b>Бережно сохраняем ваши моменты</span></div></div></section>'
-+sec("Фотоподарки","Популярные товары каталога.",'<a class="btn" href="#catalog">Смотреть все</a>')+'<div class="grid">'+P.slice(0,10).map(card).join("")+'</div>'
-+sec("Как заказать")+'<ol class="steps"><li><b class="serif">Выберите товар</b><p>Размер, цвет и вариант макета на странице товара.</p></li><li><b class="serif">Приложите фото</b><p>Загрузите фотографии при оформлении заказа.</p></li><li><b class="serif">Получите заказ</b><p>Самовывоз в Киеве или доставка по Украине.</p></li></ol>'
-+sec("Фотоуслуги","Всё, что ателье делает кроме подарков.",'<a class="btn" href="#services">Все услуги</a>')+'<div class="svc">'+SV.slice(0,8).map(function(s){return'<a class="serif" href="'+B+'index/'+s[2]+'">'+s[0]+'<small>'+s[1]+'</small></a>'}).join("")+'</div>'
-+sec("Ателье в Киеве","Консультации по телефону в будни с 9 до 18.",'<a class="btn" href="#contacts">Контакты</a>')+'<div class="svc s3">'+SH.map(function(s){return'<a class="serif" href="'+B+'index/'+s[1]+'">'+s[0]+'</a>'}).join("")+'</div>'};
-V.catalog=function(){return pgHead("Каталог","Товары магазина. Откройте товар, чтобы выбрать параметры и добавить его в корзину.")
-+'<div class="bar"><div class="chips" id="chips"></div></div><div class="bar" style="padding-top:0"><input type="search" id="cq" placeholder="Найти товар" aria-label="Найти товар"><select id="cs" aria-label="Сортировка"><option value="a">По алфавиту, А–Я</option><option value="z">По алфавиту, Я–А</option><option value="p">Сначала с ценой</option></select><output id="co" aria-live="polite"></output></div><div class="grid" id="cg"></div>'};
-function drawCat(){var ch=$("#chips");if(!ch)return;ch.innerHTML="";["Все"].concat(TY).forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.setAttribute("aria-pressed",(t==="Все"?"":t)===cat.t);b.onclick=function(){cat.t=t==="Все"?"":t;drawCat()};ch.appendChild(b)});
-var q=cat.q.toLowerCase(),r=P.filter(function(p){return(!cat.t||p[2]===cat.t)&&(!q||p[1].toLowerCase().indexOf(q)>-1||p[2].toLowerCase().indexOf(q)>-1)});
-r.sort(function(a,b){return cat.s==="p"?(b[4]||0)-(a[4]||0)||a[1].localeCompare(b[1],"ru"):cat.s==="z"?b[1].localeCompare(a[1],"ru"):a[1].localeCompare(b[1],"ru")});
-$("#cg").innerHTML=r.length?r.map(card).join(""):'<div class="empty" style="grid-column:1/-1">Ничего не найдено. Измените запрос или выберите «Все».</div>';
-$("#co").textContent="Товаров: "+r.length;$("#cq").value=cat.q;$("#cs").value=cat.s}
-V.product=function(id){var p=P.filter(function(x){return x[0]==id})[0];if(!p)return V.nf();var pil=id==1635;
-var opts=pil?'<label for="sz">Выбрать подушку</label><select id="sz">'+SZ.map(function(s,i){return'<option value="'+i+'">'+s[0]+(s[1]?" (+"+s[1]+" грн)":"")+'</option>'}).join("")+'</select><div class="lab" id="ll">Вариант макета</div><div class="lay" id="ly" role="group" aria-labelledby="ll">'+LY.map(function(l,i){return'<button type="button" data-l="'+i+'" aria-pressed="'+(i===0)+'">'+l[0]+'<small>'+(l[2]||(l[1]?"+"+l[1]+" грн":"бесплатно"))+'</small></button>'}).join("")+'</div>':'<p class="note">Размеры, варианты и цены этого товара задаются на странице товара на сайте. В корзину он попадёт без цены.</p>';
-return'<div class="pg" style="padding-bottom:0"><p class="s"><a href="#home">Главная</a> / <a href="#catalog">Каталог</a> / '+esc(p[2])+'</p></div><div class="pdp"><div class="gal"><div class="main">'+photo(p,'')+'</div></div><div class="info"><h1 class="serif" tabindex="-1" id="h1">'+p[1]+'</h1><div class="meta"><span>Производитель: Фотоателье Миг</span><span class="ok">Есть в наличии</span></div><div class="price serif"><span id="pt">'+(p[4]?rub(p[4]):"Цена на сайте")+'</span><small id="pc"></small></div>'+opts
-+'<div class="buy"><div class="qty"><button type="button" id="pm" aria-label="Уменьшить">−</button><output id="pq" aria-live="polite">1</output><button type="button" id="pp" aria-label="Увеличить">+</button></div><button type="button" class="btn f" id="add">Добавить в корзину</button></div><div id="tt" class="toast" role="status"></div><p class="note"><a class="lk" href="'+url(p)+'">Страница товара на сайте</a></p></div></div>'};
-function bindProduct(id){var p=P.filter(function(x){return x[0]==id})[0];if(!p)return;var pil=id==1635,li=0,q=1;
-function unit(){return pil?p[4]+SZ[$("#sz").value][1]+LY[li][1]:null}
-function upd(){$("#pq").textContent=q;if(unit()!==null){$("#pt").textContent=rub(unit()*q);$("#pc").textContent=q>1?rub(unit())+" × "+q:""}}
-if(pil){$("#sz").onchange=upd;$("#ly").onclick=function(e){var b=e.target.closest("[data-l]");if(!b)return;li=+b.dataset.l;[].forEach.call($("#ly").children,function(c){c.setAttribute("aria-pressed",c===b)});upd()}}
-$("#pm").onclick=function(){if(q>1){q--;upd()}};$("#pp").onclick=function(){q++;upd()};
-$("#add").onclick=function(){var o=pil?SZ[$("#sz").value][0]+", макет "+LY[li][0]:"",k=id+"|"+o,l=cart.filter(function(x){return x.k===k})[0];
-if(l)l.qty+=q;else cart.push({k:k,id:id,n:p[1],o:o,u:unit(),qty:q});save();$("#tt").innerHTML="Добавлено в корзину. <a class='lk' href='#cart'>Перейти в корзину</a>"};upd()}
-V.cart=function(){if(!cart.length)return pgHead("Корзина")+'<div class="empty">В корзине пока ничего нет.<div style="margin-top:18px"><a class="btn f" href="#catalog">Перейти в каталог</a></div></div>';
-var t=0,np=0;return pgHead("Корзина","Количество можно менять, товар можно удалить.")+'<div style="padding:12px 40px 0" class="cl2">'+cart.map(function(l,i){if(l.u===null)np++;else t+=l.u*l.qty;
-return'<div class="line"><div><a href="#product-'+l.id+'">'+esc(l.n)+'</a><small>'+esc(l.o||"Параметры уточняются")+'</small></div><div class="qty"><button type="button" data-q="'+i+'" data-d="-1" aria-label="Уменьшить">−</button><output>'+l.qty+'</output><button type="button" data-q="'+i+'" data-d="1" aria-label="Увеличить">+</button></div><div>'+(l.u===null?"Цена уточняется":rub(l.u*l.qty))+'</div><button type="button" class="lk" data-rm="'+i+'">Удалить</button></div>'}).join("")+'</div><div class="sum"><div><div class="t serif">'+rub(t)+'</div>'+(np?'<p class="note">Без учёта '+np+' поз. с неуказанной ценой: их стоимость уточнит ателье.</p>':"")+'</div><div class="row"><a class="lk" href="#catalog">Продолжить покупки</a><a class="btn f" href="#checkout">Оформить заказ</a></div></div>'};
-V.checkout=function(){if(!cart.length)return V.cart();return pgHead("Оформление заказа","Укажите контакты и способ получения.")+'<form id="ck" class="form" novalidate><div><label for="nm">Имя</label><input id="nm" type="text" autocomplete="name"><p class="err" id="e1"></p></div><div><label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel"><p class="err" id="e2"></p></div><div class="w"><label for="em">Электронная почта (необязательно)</label><input id="em" type="email" autocomplete="email"></div>'
-+'<div class="w"><div class="lab">Получение</div><label class="rd"><input type="radio" name="dl" value="pick" checked>Самовывоз из ателье</label><label class="rd"><input type="radio" name="dl" value="ship">Доставка по Украине</label></div>'
-+'<div class="w" id="pk"><label for="st">Ателье</label><select id="st">'+SH.map(function(s){return'<option>'+s[0]+'</option>'}).join("")+'</select></div><div class="w" id="sp" hidden><label for="ad">Город и адрес доставки</label><input id="ad" type="text" autocomplete="street-address"><p class="err" id="e3"></p></div>'
-+'<div class="w"><label for="fl">Фотографии для печати</label><input id="fl" type="file" multiple><p class="note" id="fn">Можно приложить архив или несколько файлов.</p></div><div class="w"><label for="cm">Комментарий к заказу</label><textarea id="cm" rows="3"></textarea></div>'
-+'<div class="w"><p class="note">Способы оплаты описаны на странице <a class="lk" href="'+B+'index/dostavka_i_oplata/0-378">«Доставка и оплата»</a>.</p><div class="row" style="margin:16px 0 0"><button class="btn f" type="submit">Подтвердить заказ</button><a class="lk" href="#cart">Вернуться в корзину</a></div></div></form>'};
-function bindCheckout(){var f=$("#ck");if(!f)return;[].forEach.call(f.querySelectorAll("[name=dl]"),function(r){r.onchange=function(){var s=f.querySelector("[name=dl]:checked").value==="ship";$("#sp").hidden=!s;$("#pk").hidden=s}});
-$("#fl").onchange=function(){$("#fn").textContent=this.files.length?"Выбрано файлов: "+this.files.length+" ("+[].map.call(this.files,function(x){return x.name}).slice(0,3).join(", ")+(this.files.length>3?"…":"")+")":"Можно приложить архив или несколько файлов."};
-f.onsubmit=function(e){e.preventDefault();var ok=true,n=$("#nm").value.trim(),p=$("#ph").value.replace(/\D/g,""),s=f.querySelector("[name=dl]:checked").value==="ship",a=$("#ad").value.trim();
-$("#e1").textContent=n?"":"Укажите имя";$("#e2").textContent=p.length>=10?"":"Укажите телефон, не меньше 10 цифр";$("#e3").textContent=!s||a?"":"Укажите город и адрес";
-if(!n||p.length<10||(s&&!a)){var b=f.querySelector(".err:not(:empty)");if(b)b.previousElementSibling.focus();return}
-last={n:n,p:$("#ph").value,d:s?"Доставка: "+a:"Самовывоз: "+$("#st").value,items:cart.slice(),t:cart.reduce(function(x,l){return x+(l.u===null?0:l.u*l.qty)},0)};cart=[];save();go("done")}}
-V.done=function(){if(!last)return V.home();return pgHead("Заказ не отправлен","Это прототип: в рабочей версии заказ создастся в магазине.")+'<div class="box"><p><b>'+esc(last.n)+'</b>, '+esc(last.p)+'<br>'+esc(last.d)+'</p>'+last.items.map(function(l){return'<p style="margin:6px 0">'+esc(l.n)+(l.o?" ("+esc(l.o)+")":"")+" × "+l.qty+" — "+(l.u===null?"цена уточняется":rub(l.u*l.qty))+'</p>'}).join("")+'<p><b>Итого: '+rub(last.t)+'</b></p></div><div class="row" style="padding:0 40px"><a class="btn f" href="#catalog">В каталог</a><a class="lk" href="#home">На главную</a></div>'};
-V.services=function(){return pgHead("Фотоуслуги","Все услуги ателье. Подробности и цены на страницах текущего сайта.")+'<div class="svc" style="margin-top:24px">'+SV.map(function(s){return'<a class="serif" href="'+B+'index/'+s[2]+'">'+s[0]+'<small>'+s[1]+'</small></a>'}).join("")+'</div>'};
-V.photobook=function(){return pgHead("Фотокниги","Бережно соберите любимые кадры в книгу, к которой хочется возвращаться.")+'<div class="book-feature"><img src="assets/photo-album.jpg" alt="Открытая фотокнига с памятными фотографиями" loading="lazy"><div class="book-copy"><h2 class="serif">История, которую можно перелистывать</h2><p>Размеры, материалы и цены смотрите на странице фотокниги. Ателье поможет подготовить макет и подобрать оформление.</p></div></div><div class="row" style="padding:20px 40px 0"><a class="btn f" href="'+B+'index/fotokniga/0-4">Цена и описание</a><a class="lk" href="'+B+'index/videoobzor_fotoknigi/0-1092">Видеообзор</a><a class="lk" href="'+B+'index/oformlenie_fotoknigi_ili_alboma/0-70">Оформление фотокниги</a></div>'+sec("Заявка")+'<form id="pb" class="form" novalidate><div><label for="bn">Имя</label><input id="bn" type="text"><p class="err" id="b1"></p></div><div><label for="bp">Телефон</label><input id="bp" type="tel"><p class="err" id="b2"></p></div><div class="w"><label for="bc">Что хотите заказать</label><textarea id="bc" rows="3"></textarea></div><div class="w"><button class="btn f" type="submit">Отправить заявку</button></div></form>'};
-function bindPb(){var f=$("#pb");if(!f)return;f.onsubmit=function(e){e.preventDefault();var n=$("#bn").value.trim(),p=$("#bp").value.replace(/\D/g,"");$("#b1").textContent=n?"":"Укажите имя";$("#b2").textContent=p.length>=10?"":"Укажите телефон, не меньше 10 цифр";
-if(n&&p.length>=10)f.outerHTML='<div class="box"><b>Заявка не отправлена: это прототип.</b><p class="note">В рабочей версии она придёт в ателье.</p><a class="lk" href="#home">На главную</a></div>'}}
-V.contacts=function(){return pgHead("Контакты","Консультации по телефону в будни с 9 до 18.")+'<div class="svc s3" style="margin-top:24px">'+SH.map(function(s){return'<a class="serif" href="'+B+'index/'+s[1]+'">'+s[0]+'<small>Адрес и часы работы на сайте</small></a>'}).join("")+'</div><div class="tel"><a href="tel:+380443327072">+380 44 332 70 72</a><a href="tel:+380993605611">+380 99 360 56 11</a><a href="tel:+380960115048">+380 96 011 50 48</a></div>'};
-V.nf=function(){return pgHead("Страница не найдена")+'<div class="empty">Такой страницы нет. <a class="lk" href="#home">На главную</a></div>'};
-function go(h){if(location.hash==="#"+h)route();else location.hash=h}
-function route(){var h=location.hash.slice(1)||"home",m=h.match(/^product-(\d+)$/),k=m?"product":h;if(!V[k]||k==="nf")k="nf";app.innerHTML=V[k](m?m[1]:null);
-if(k==="catalog"){drawCat();$("#cq").oninput=function(){cat.q=this.value;drawCat();$("#cq").focus()};$("#cs").onchange=function(){cat.s=this.value;drawCat()}}
-if(k==="product")bindProduct(m[1]);if(k==="checkout")bindCheckout();if(k==="photobook")bindPb();
-[].forEach.call(document.querySelectorAll("nav a"),function(a){var r=a.dataset.r;if(r&&r===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-$("#nav").classList.remove("open");$("#bg").setAttribute("aria-expanded","false");window.scrollTo(0,0);var t=$("#h1");if(t)t.focus({preventScroll:true})}
-app.addEventListener("click",function(e){var b=e.target.closest("[data-q],[data-rm]");if(!b)return;
-if(b.dataset.rm!==undefined)cart.splice(+b.dataset.rm,1);else{var l=cart[+b.dataset.q];l.qty=Math.max(1,l.qty+(+b.dataset.d))}save();route()});
-$("#sf").onsubmit=function(e){e.preventDefault();cat.q=$("#sq").value.trim();cat.t="";$("#sq").value="";go("catalog");if(location.hash==="#catalog")route()};
-document.querySelector("[data-t=gift]").onclick=function(){cat.q="";cat.t=""};
-$("#bg").onclick=function(){var o=$("#nav").classList.toggle("open");this.setAttribute("aria-expanded",o)};
-window.addEventListener("hashchange",route);save();route();
-})();
-</script>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+
+  <!-- Custom Notification Toast (Replaces browser alert for Google Sites compatibility) -->
+  <div id="custom-toast" class="fixed bottom-6 right-6 z-[100] hidden max-w-sm bg-[#0b1c30] text-white px-5 py-4 rounded-2xl shadow-2xl border border-white/10 flex items-start gap-3 animate-fadeIn">
+    <span id="toast-icon" class="material-symbols-outlined text-[#f59e0b] text-[22px] shrink-0 mt-0.5">check_circle</span>
+    <div class="flex-1 text-body-sm leading-snug" id="toast-message">Повідомлення</div>
+    <button onclick="hideToast()" class="text-white/60 hover:text-white transition-colors" type="button">
+      <span class="material-symbols-outlined text-[18px]">close</span>
+    </button>
+  </div>
+
+  <!-- ==================== FIXED HEADER ==================== -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <!-- Top Brand Yellow Bar -->
+    <div class="w-full bg-[#f59e0b] text-[#0b1c30] px-4 sm:px-6 py-2.5 shadow-sm transition-all">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <a class="flex items-center gap-3 group" href="#">
+            <img alt="Фотоательє МІГ логотип" class="h-11 w-11 object-contain transition-transform group-hover:scale-105 shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTduJAYhyq0gl9SsrWIgh1Fe4SgCPaxyTZx8lppgAY3unMuu-zvXjEtxrV6A_-l4U3F2-IDvAodRtkQlluuDPj7fGRPovEGZSxoHmaKrE7eS7NJBkuoG_bBq-ozLM4REIN8OmtIz76POUUaLa0bJ2_7ViUh1yY6YxZtJzR-cLs3s1CsJjqJpYY694ZHiIrXtDD9W2bIq5GZSrY9NKTsemfli56dA-lkOxM3cKB_AZp2ysOeRRIga2Z1A">
+            <div class="hidden sm:block">
+              <span class="font-headline-sm font-black tracking-tight text-[#0b1c30] block leading-none">МІГ</span>
+              <span class="font-label-sm text-[11px] font-semibold text-[#0b1c30]/80 uppercase tracking-wider block mt-0.5">ФОТОАТЕЛЬЄ</span>
+            </div>
+          </a>
+        </div>
+        <div class="flex items-center gap-4 sm:gap-6">
+          <div class="hidden lg:flex items-center gap-6 font-label-md text-label-md text-[#0b1c30]">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">schedule</span>
+              <span>Пн-Пт 9:00 - 18:00</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">offline_bolt</span>
+              <span>Працюємо з генераторами</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <a class="font-label-md text-label-md font-bold text-[#0b1c30] hover:text-black flex items-center gap-1 transition-colors" href="tel:+380443327072">
+              <span class="material-symbols-outlined text-[18px]">call</span>
+              <span class="hidden sm:inline">+380 44 332 70 72</span>
+            </a>
+            <a class="px-3 py-1.5 rounded-lg bg-[#0b1c30] text-white hover:bg-black font-label-sm text-[12px] font-bold flex items-center gap-1.5 transition-colors" href="https://t.me/" rel="noopener" target="_blank">
+              <span class="material-symbols-outlined text-[15px]">send</span>
+              <span>Telegram</span>
+            </a>
+            <button aria-label="Меню категорій" class="p-1.5 rounded-lg hover:bg-black/10 transition-colors flex items-center justify-center md:hidden" onclick="document.getElementById('mobile-drawer')?.classList.toggle('hidden')" type="button">
+              <span class="material-symbols-outlined text-[28px] text-[#0b1c30]">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Category Navigation Bar -->
+    <div class="w-full bg-surface-card border-b border-border-subtle shadow-sm relative z-40 hidden md:block">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <nav class="flex items-center gap-1 font-label-md text-label-md">
+          <!-- Dropdown 1: Фотоподарунки -->
+          <div class="relative group">
+            <button class="px-4 py-3 flex items-center gap-1.5 text-on-surface hover:text-brand-amber-dark font-bold transition-colors" type="button">
+              <span>Фотоподарунки</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform group-hover:rotate-180">expand_more</span>
+            </button>
+            <div class="absolute left-0 top-full hidden group-hover:block w-72 bg-surface-card rounded-2xl shadow-xl border border-border-subtle p-3 space-y-1 z-50 animate-fadeIn">
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog"><span>Чашки</span></a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog"><span>Подушки</span></a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog"><span>Футболки</span></a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog"><span>Друк на полотні</span></a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog"><span>Фотопазли</span></a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog"><span>Магніти</span></a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog"><span>Килимки для миші</span></a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog"><span>Фотокалендарі</span></a>
+            </div>
+          </div>
+
+          <!-- Dropdown 2: Фотопослуги -->
+          <div class="relative group">
+            <button class="px-4 py-3 flex items-center gap-1.5 text-on-surface hover:text-brand-amber-dark font-bold transition-colors" type="button">
+              <span>Фотопослуги</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform group-hover:rotate-180">expand_more</span>
+            </button>
+            <div class="absolute left-0 top-full hidden group-hover:block w-72 bg-surface-card rounded-2xl shadow-xl border border-border-subtle p-3 space-y-1 z-50 animate-fadeIn">
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#quick-calculator">
+                <span>Фото на документи</span>
+                <span class="font-label-sm text-[11px] text-primary font-bold">5-10 хв</span>
+              </a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#quick-calculator">
+                <span>Друк фотографій</span>
+                <span class="font-label-sm text-[11px] text-text-muted">від 6.50 ₴</span>
+              </a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#gifts-catalog">
+                <span>Фотокниги</span>
+                <span class="font-label-sm text-[11px] text-text-muted">HD Друк</span>
+              </a>
+              <a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface hover:bg-surface-container-low transition-colors" href="#about-us">
+                <span>Фото на пам'ятник</span>
+                <span class="font-label-sm text-[11px] text-text-muted">Кераміка/скло</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dropdown 3: Поліграфія та сервіс -->
+          <div class="relative group">
+            <button class="px-4 py-3 flex items-center gap-1.5 text-on-surface hover:text-brand-amber-dark font-bold transition-colors" type="button">
+              <span>Поліграфія та сервіс</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform group-hover:rotate-180">expand_more</span>
+            </button>
+            <div class="absolute left-0 top-full hidden group-hover:block w-80 bg-surface-card rounded-2xl shadow-xl border border-border-subtle p-4 space-y-3 z-50 animate-fadeIn">
+              <div>
+                <div class="font-label-sm text-primary font-bold uppercase tracking-wider text-[11px] px-2 mb-1">Дизайн та цифра:</div>
+                <div class="space-y-1 font-body-sm text-[13px]">
+                  <a class="block px-2.5 py-1.5 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors" href="#quick-calculator">Дизайнерські послуги</a>
+                  <a class="block px-2.5 py-1.5 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors" href="#about-us">Оцифровка касет (VHS/Hi8)</a>
+                  <a class="block px-2.5 py-1.5 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors" href="#about-us">Сканування фотоплівки</a>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-border-subtle">
+                <div class="font-label-sm text-primary font-bold uppercase tracking-wider text-[11px] px-2 mb-1">Постпрес:</div>
+                <div class="space-y-1 font-body-sm text-[13px]">
+                  <a class="block px-2.5 py-1.5 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors" href="#about-us">Ламінація (А6-А3)</a>
+                  <a class="block px-2.5 py-1.5 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors" href="#about-us">Брошурування (пружина)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a class="px-3.5 py-3 text-on-surface-variant hover:text-on-surface font-semibold transition-colors" href="#about-us">Про нас</a>
+          <a class="px-3.5 py-3 text-on-surface-variant hover:text-on-surface font-semibold transition-colors" href="#contacts-section">Локації / Контакти</a>
+          <a class="px-3.5 py-3 text-on-surface-variant hover:text-on-surface font-semibold transition-colors" href="#gifts-catalog">Доставка та оплата</a>
+        </nav>
+        <div class="flex items-center gap-3 py-2">
+          <a class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold shadow-sm hover:bg-brand-amber-dark hover:text-on-primary transition-all flex items-center gap-1.5" href="#quick-calculator">
+            <span class="material-symbols-outlined text-[16px]">bolt</span>
+            <span>Швидке замовлення</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Accordion Drawer -->
+    <div class="bg-surface-card border-b border-border-subtle max-h-[80vh] overflow-y-auto p-4 md:hidden hidden" id="mobile-drawer">
+      <div class="space-y-3">
+        <!-- Collapsible 1 -->
+        <details class="group bg-surface-container-low rounded-xl p-3" open="">
+          <summary class="font-title-md font-bold text-on-surface flex items-center justify-between cursor-pointer list-none">
+            <span>Фотоподарунки</span>
+            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pt-3 space-y-2 pl-2 text-body-sm text-on-surface-variant font-medium">
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Чашки</a>
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Подушки</a>
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Футболки</a>
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Друк на полотні</a>
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Фотопазли</a>
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Магніти</a>
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Килимки для миші</a>
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Фотокалендарі</a>
+          </div>
+        </details>
+        <!-- Collapsible 2 -->
+        <details class="group bg-surface-container-low rounded-xl p-3">
+          <summary class="font-title-md font-bold text-on-surface flex items-center justify-between cursor-pointer list-none">
+            <span>Фотопослуги</span>
+            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pt-3 space-y-2 pl-2 text-body-sm text-on-surface-variant font-medium">
+            <a class="block py-1 hover:text-primary" href="#quick-calculator">Фото на документи</a>
+            <a class="block py-1 hover:text-primary" href="#quick-calculator">Друк фотографій</a>
+            <a class="block py-1 hover:text-primary" href="#gifts-catalog">Фотокниги</a>
+            <a class="block py-1 hover:text-primary" href="#about-us">Фото на пам'ятник</a>
+          </div>
+        </details>
+        <!-- Collapsible 3 -->
+        <details class="group bg-surface-container-low rounded-xl p-3">
+          <summary class="font-title-md font-bold text-on-surface flex items-center justify-between cursor-pointer list-none">
+            <span>Поліграфія та сервіс</span>
+            <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pt-3 space-y-3 pl-2">
+            <div>
+              <div class="font-label-sm text-primary font-bold">Дизайн та цифра:</div>
+              <div class="space-y-1.5 pt-1 text-body-sm text-on-surface-variant">
+                <a class="block hover:text-primary" href="#quick-calculator">Дизайнерські послуги</a>
+                <a class="block hover:text-primary" href="#about-us">Оцифровка касет</a>
+                <a class="block hover:text-primary" href="#about-us">Сканування фотоплівки</a>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-border-subtle">
+              <div class="font-label-sm text-primary font-bold">Постпрес:</div>
+              <div class="space-y-1.5 pt-1 text-body-sm text-on-surface-variant">
+                <a class="block hover:text-primary" href="#about-us">Ламінація</a>
+                <a class="block hover:text-primary" href="#about-us">Брошурування</a>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- Links -->
+        <div class="pt-2 flex flex-col gap-2 font-label-md">
+          <a class="p-2.5 rounded-xl hover:bg-surface-container-low font-semibold" href="#about-us">Про нас</a>
+          <a class="p-2.5 rounded-xl hover:bg-surface-container-low font-semibold" href="#contacts-section">Локації / Контакти</a>
+          <a class="p-2.5 rounded-xl hover:bg-surface-container-low font-semibold" href="#gifts-catalog">Доставка та оплата</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="w-full pt-28 md:pt-28 bg-surface">
+    <div class="flex flex-col w-full font-body-md text-on-surface">
+
+      <!-- ==================== 1. HERO SECTION ==================== -->
+      <section class="relative w-full overflow-hidden bg-surface-bright pb-16 pt-10 lg:pt-14 lg:pb-24">
+        <!-- Subtle Ambient Glows -->
+        <div class="pointer-events-none absolute -top-40 right-10 w-96 h-96 rounded-full bg-brand-amber-light/60 blur-3xl opacity-70"></div>
+        <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-shutter-sky-light/80 blur-3xl opacity-60"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <!-- Left Column: Copy & Actions -->
+            <div class="lg:col-span-7 flex flex-col items-start">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-amber-light text-brand-amber-dark font-label-sm text-label-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                <span>МЕРЕЖА ЕКСПРЕС-ФОТОАТЕЛЬЄ КИЄВА • 6 ЛОКАЦІЙ</span>
+              </div>
+              <h1 class="font-display text-display-mobile sm:text-display text-text-primary tracking-tight max-w-2xl text-balance mb-6">
+                Швидкі фотопослуги та душевні фотоподарунки у&nbsp;Києві
+              </h1>
+              <p class="font-body-lg text-body-lg text-text-secondary max-w-xl mb-8 leading-relaxed">
+                Термінове фото на всі види документів за 5–10 хвилин, якісний фотодрук, сувеніри з вашими фото та делікатна реставрація. Студії біля станцій метро або швидке онлайн-замовлення з доставкою по всій Україні.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-10">
+                <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-md hover:bg-brand-amber-dark hover:text-on-primary transition-all duration-200 hover:-translate-y-0.5" href="#quick-calculator">
+                  <span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+                  <span>Замовити онлайн</span>
+                </a>
+                <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-surface-card text-text-primary font-label-lg text-label-lg shadow-sm hover:bg-surface-container transition-all duration-200" href="#studios-map">
+                  <span class="material-symbols-outlined text-[20px] text-primary">location_on</span>
+                  <span>Знайти найближчу студію</span>
+                </a>
+              </div>
+
+              <!-- Trust Badges Grid -->
+              <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low">
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0">bolt</span>
+                  <div class="min-w-0">
+                    <span class="font-label-sm text-label-sm block text-text-primary">Світло є завжди</span>
+                    <span class="font-body-sm text-[11px] text-text-secondary truncate block">Автономні генератори</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low">
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0">timer</span>
+                  <div class="min-w-0">
+                    <span class="font-label-sm text-label-sm block text-text-primary">Від 10 хвилин</span>
+                    <span class="font-body-sm text-[11px] text-text-secondary truncate block">Друк та фото при вас</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low">
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0">local_shipping</span>
+                  <div class="min-w-0">
+                    <span class="font-label-sm text-label-sm block text-text-primary">Доставка 0 ₴</span>
+                    <span class="font-body-sm text-[11px] text-text-secondary truncate block">Від 5 кг Meest</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low">
+                  <span class="material-symbols-outlined text-brand-amber-dark text-[22px] shrink-0" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <div class="min-w-0">
+                    <span class="font-label-sm text-label-sm block text-text-primary">Рейтинг 4.9 ★</span>
+                    <span class="font-body-sm text-[11px] text-text-secondary truncate block">&gt; 10 000 відгуків</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Visual Product Showcase Collage -->
+            <div class="lg:col-span-5 relative">
+              <div class="relative mx-auto max-w-lg lg:max-w-none">
+                <!-- Main Canvas Showcase Card -->
+                <div class="bg-surface-card rounded-2xl p-4 shadow-xl relative z-10 transition-transform duration-300 hover:scale-[1.01]">
+                  <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-surface-container-low">
+                    <img alt="Галерейний холст 40х60" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCe-AEns9BcbVNzk0eQh5aTAZ-lEBeJsuOe0B5nS0XXzyIy5WYpi7fu1li5ddcPlGx356Hi-eNbdqZUYZy4YUTbE5BMCdXs5tO9W-4EMK9G1ebCUZLyskSI2282MDyN9sSa8nqccCnjsctK4gPyL2UKGS_IhSfiWOp42GUTQw-9SeObsx1FgQXZ5tAWER4wuj8EfH3h-6Mp2yCkqNilIZ8QiJ_ZoTVT0DwAQLaeZkflXsUsBIR_Oo5wA">
+                    <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-surface-card/90 backdrop-blur-md text-text-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                      Натуральне полотно 40х60
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between px-2 pt-1">
+                    <div>
+                      <h4 class="font-title-md text-title-md text-text-primary">Галерейний холст</h4>
+                      <p class="font-body-sm text-body-sm text-text-secondary">Дерев'яний підрамник + захисний лак</p>
+                    </div>
+                    <span class="font-headline-sm text-headline-sm text-brand-amber-dark font-bold">від 380 ₴</span>
+                  </div>
+                </div>
+
+                <!-- Overlapping Passport Photo Mockup Floating Card -->
+                <div class="absolute -bottom-8 -left-6 z-20 w-52 bg-surface-card rounded-xl p-3 shadow-xl hidden sm:block">
+                  <div class="flex items-center gap-3 mb-2">
+                    <div class="w-12 h-14 rounded-md overflow-hidden bg-surface-container shrink-0">
+                      <img alt="Біометричне фото" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChpbBPCz8eesv-1xCq7iGOqPCXyYzTyxG80kKFQ8MPehmsR_buvME25hE1Ad_rLBQ8HLygN37uQ7rCqUWoFSFbgazN82OtHoT7lHz0RZKhc70ejp3JPp8Wa1XlNzOBJYVTHuAbkI-0170aRbZ7jzp3KQnOe1_MQiuAOl3LVQA_rWcbJQWEwjYBIio-ZkpfimVWnpjaMIvB7hS3xbLKEvhjPju8-4-vSfruKPNEIIJqF3tfIQ9sFlGZpg">
+                    </div>
+                    <div>
+                      <div class="font-label-sm text-label-sm text-text-primary leading-tight">Біометричне фото</div>
+                      <div class="text-[11px] text-text-muted">Готовність за 5 хв</div>
+                      <div class="font-label-md text-label-md text-brand-amber-dark font-bold mt-0.5">150 ₴</div>
+                    </div>
+                  </div>
+                  <div class="w-full bg-surface-container-low rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-primary-container h-full w-full rounded-full"></div>
+                  </div>
+                </div>
+
+                <!-- Overlapping Mug Floating Pill Card -->
+                <div class="absolute -top-6 -right-4 z-20 bg-surface-card rounded-xl p-3 shadow-xl items-center gap-3 hidden sm:flex">
+                  <div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-container shrink-0">
+                    <img alt="Чашка-Хамелеон" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPL8A58ym87KZQg8CpwxJFlAaJnNKv9IQc42begFDcRqQV7CRpFlscArvhVFWlsa8HAq7EAapeRZXqjg-2XmHOH3KA2zuldW5wENQ091OsMVDPh8JcAO4WtYSYLLlf3BixVd0f1t3Iyi4RlXEcmO2rzxG3L4GdgSG91yGpDqFJXq_FQaNS3Jn69mrQaBS_bpDySwELYErn6qVtLyMyxnoL0ZEDWT4Absw6xKC7QfuiyV0Xerq1R7qKpw">
+                  </div>
+                  <div class="pr-2">
+                    <div class="font-label-sm text-label-sm text-text-primary">Чашка-Хамелеон</div>
+                    <div class="font-body-sm text-[12px] text-text-secondary">Магія при гарячій воді</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. QUICK CATEGORY NAVIGATOR ==================== -->
+      <section class="w-full py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold block mb-1">Послуги студії</span>
+              <h2 class="font-headline-lg text-headline-lg text-text-primary">Що ми виготовляємо для вас</h2>
+            </div>
+            <p class="font-body-md text-body-md text-text-secondary max-w-md">
+              Повний цикл від термінової фотозйомки до широкоформатного лабораторного друку та подарункової поліграфії.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1: Документи -->
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-brand-amber-light flex items-center justify-center text-brand-amber-dark mb-5 group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-[26px]">badge</span>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-title-md text-title-md text-text-primary">Фото на документи</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-brand-amber-light text-brand-amber-dark font-label-sm text-[10px]">5-10 хв</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4">
+                  Паспорт, Віза США / Green Card, Шенген, Військовий квиток (форма ЗСУ/Поліції), Студентський, фото 3х4 см.
+                </p>
+                <div class="space-y-1.5 mb-6">
+                  <div class="flex items-center gap-2 text-text-secondary font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px] text-primary">check</span>
+                    <span>Підбір форми та костюму</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-text-secondary font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px] text-primary">check</span>
+                    <span>Відправка на e-mail / месенджер</span>
+                  </div>
+                </div>
+              </div>
+              <a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:text-brand-amber-dark transition-colors" href="#quick-calculator">
+                <span>Замовити онлайн</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Card 2: Фотоподарунки -->
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-shutter-coral-light flex items-center justify-center text-tertiary mb-5 group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-[26px]">card_giftcard</span>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-title-md text-title-md text-text-primary">Фотоподарунки</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-shutter-coral-light text-tertiary font-label-sm text-[10px]">Топ</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4">
+                  Чашки з написами, подушки з паєтками, фото на полотні, футболки, пазли, магніти на холодильник та іменні чохли.
+                </p>
+                <div class="space-y-1.5 mb-6">
+                  <div class="flex items-center gap-2 text-text-secondary font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">check</span>
+                    <span>Безкоштовний макет дизайнера</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-text-secondary font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">check</span>
+                    <span>Яскраві стійкі фарби Epson</span>
+                  </div>
+                </div>
+              </div>
+              <a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-tertiary hover:opacity-80 transition-opacity" href="#gifts-catalog">
+                <span>Обрати сувенір</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Card 3: Друк фото -->
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-shutter-sky-light flex items-center justify-center text-text-primary mb-5 group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-[26px]">photo_library</span>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-title-md text-title-md text-text-primary">Лабораторний друк</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-shutter-sky-light text-text-primary font-label-sm text-[10px]">Pro Lab</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4">
+                  Друк від класичного 10х15 до широкоформатного А0+, проявка та скан плівок, вінтажні ретро-картки Polaroid.
+                </p>
+                <div class="space-y-1.5 mb-6">
+                  <div class="flex items-center gap-2 text-text-secondary font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px] text-primary">check</span>
+                    <span>Глянець, мат, шовк на вибір</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-text-secondary font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px] text-primary">check</span>
+                    <span>Скан 35мм та 120мм плівки</span>
+                  </div>
+                </div>
+              </div>
+              <a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:text-brand-amber-dark transition-colors" href="#quick-calculator" onclick="selectCalcTab('print')">
+                <span>Розрахувати друк</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Card 4: Дизайнерські послуги -->
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-text-primary mb-5 group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-[26px]">brush</span>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-title-md text-title-md text-text-primary">Дизайн &amp; Реставрація</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-text-primary font-label-sm text-[10px]">Майстерня</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4">
+                  Відновлення старих та пошкоджених фото, колоризація чорно-білих знімків, фотомонтаж, колажі та стилізація під живопис.
+                </p>
+                <div class="space-y-1.5 mb-6">
+                  <div class="flex items-center gap-2 text-text-secondary font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px] text-primary">check</span>
+                    <span>Видалення тріщин та плям</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-text-secondary font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px] text-primary">check</span>
+                    <span>Портрети на пам'ятники / скло</span>
+                  </div>
+                </div>
+              </div>
+              <a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:text-brand-amber-dark transition-colors" href="#quick-calculator">
+                <span>Оцінити роботу</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. INTERACTIVE ONLINE ORDER & PRICE CALCULATOR ==================== -->
+      <section class="w-full py-16 bg-surface-container-low" id="quick-calculator">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold block mb-1">Швидке онлайн-замовлення</span>
+            <h2 class="font-headline-lg text-headline-lg text-text-primary mb-3">Калькулятор та пряме завантаження</h2>
+            <p class="font-body-md text-body-md text-text-secondary">
+              Дізнайтеся точну вартість або завантажте файл — дизайнер безкоштовно оцінить макет та зв’яжеться з вами за 10 хвилин.
+            </p>
+          </div>
+
+          <div class="bg-surface-card rounded-2xl p-6 lg:p-10 shadow-xl max-w-4xl mx-auto">
+            <!-- Interactive Tabs Component -->
+            <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-8">
+              <button class="calc-tab-btn px-5 py-2.5 rounded-xl font-label-md text-label-md bg-primary-container text-on-primary-container font-bold shadow-sm transition-all whitespace-nowrap" id="tab-btn-docs" onclick="selectCalcTab('docs')" type="button">
+                Фото на документи
+              </button>
+              <button class="calc-tab-btn px-5 py-2.5 rounded-xl font-label-md text-label-md bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-container transition-all whitespace-nowrap" id="tab-btn-print" onclick="selectCalcTab('print')" type="button">
+                Друк фотографій
+              </button>
+              <button class="calc-tab-btn px-5 py-2.5 rounded-xl font-label-md text-label-md bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-container transition-all whitespace-nowrap" id="tab-btn-canvas" onclick="selectCalcTab('canvas')" type="button">
+                Фото на полотні
+              </button>
+              <button class="calc-tab-btn px-5 py-2.5 rounded-xl font-label-md text-label-md bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-container transition-all whitespace-nowrap" id="tab-btn-mug" onclick="selectCalcTab('mug')" type="button">
+                Чашка з фото
+              </button>
+            </div>
+
+            <!-- Dynamic Calculation Content Display -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <!-- Pricing & Info Panel -->
+              <div class="md:col-span-5 space-y-4">
+                <div class="calc-content" id="calc-content-docs">
+                  <span class="font-label-sm text-label-sm text-text-muted uppercase">Послуга</span>
+                  <h3 class="font-headline-md text-headline-md text-text-primary mb-1">Комплект фото на документи</h3>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-4">Включає ретуш, підгін під стандарти МВС або ICAO та друк 4–6 штук або відправку файлу.</p>
+                  <div class="p-4 rounded-xl bg-surface-container-low mb-4">
+                    <div class="flex items-baseline justify-between">
+                      <span class="font-body-sm text-body-sm text-text-secondary">Вартість:</span>
+                      <span class="font-headline-sm text-headline-sm text-brand-amber-dark font-bold">150 ₴</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-text-secondary font-body-sm text-[12px] mt-1">
+                      <span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                      <span>Готовність: 5-10 хвилин</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="calc-content hidden" id="calc-content-print">
+                  <span class="font-label-sm text-label-sm text-text-muted uppercase">Послуга</span>
+                  <h3 class="font-headline-md text-headline-md text-text-primary mb-1">Лабораторний друк 10х15 см</h3>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-4">Хімічний лабораторний фотодрук на папері Fuji Crystal Archive. Гарантія кольору 100 років.</p>
+                  <div class="p-4 rounded-xl bg-surface-container-low mb-4">
+                    <div class="flex items-baseline justify-between">
+                      <span class="font-body-sm text-body-sm text-text-secondary">Від 50 штук:</span>
+                      <span class="font-headline-sm text-headline-sm text-brand-amber-dark font-bold">6.50 ₴ / шт</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-text-secondary font-body-sm text-[12px] mt-1">
+                      <span class="material-symbols-outlined text-[14px] text-primary">verified</span>
+                      <span>Папір: Глянець / Матовий</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="calc-content hidden" id="calc-content-canvas">
+                  <span class="font-label-sm text-label-sm text-text-muted uppercase">Послуга</span>
+                  <h3 class="font-headline-md text-headline-md text-text-primary mb-1">Холст 30х40 см на підрамнику</h3>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-4">Натуральне бавовняне полотно, галерейна натяжка, художній лак та кріплення у комплекті.</p>
+                  <div class="p-4 rounded-xl bg-surface-container-low mb-4">
+                    <div class="flex items-baseline justify-between">
+                      <span class="font-body-sm text-body-sm text-text-secondary">Вартість:</span>
+                      <span class="font-headline-sm text-headline-sm text-brand-amber-dark font-bold">380 ₴</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-text-secondary font-body-sm text-[12px] mt-1">
+                      <span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                      <span>Термін: 1-2 робочих дні</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="calc-content hidden" id="calc-content-mug">
+                  <span class="font-label-sm text-label-sm text-text-muted uppercase">Послуга</span>
+                  <h3 class="font-headline-md text-headline-md text-text-primary mb-1">Керамічна чашка з вашим фото</h3>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-4">Преміум кераміка 330 мл. Стійкий друк сублімацією, можна мити в посудомийній машині.</p>
+                  <div class="p-4 rounded-xl bg-surface-container-low mb-4">
+                    <div class="flex items-baseline justify-between">
+                      <span class="font-body-sm text-body-sm text-text-secondary">Вартість:</span>
+                      <span class="font-headline-sm text-headline-sm text-brand-amber-dark font-bold">190 ₴</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-text-secondary font-body-sm text-[12px] mt-1">
+                      <span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                      <span>Виготовлення: від 30 хвилин</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Instant Phone / Contact input -->
+                <div>
+                  <label class="font-label-sm text-label-sm text-text-primary block mb-1" for="user-phone-quick">Ваш номер телефону для зв'язку</label>
+                  <input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low text-text-primary placeholder:text-text-muted font-body-md text-body-md focus:outline-none focus:bg-surface-card focus:shadow-md transition-all" id="user-phone-quick" placeholder="+38 (0__) ___-__-__" type="tel">
+                </div>
+              </div>
+
+              <!-- Drag and Drop Visual Dropzone -->
+              <div class="md:col-span-7">
+                <div class="p-8 rounded-2xl bg-surface-container-low/70 hover:bg-surface-container-low border-2 border-dashed border-outline-variant/60 transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer min-h-[260px] group" id="dropzone" onclick="document.getElementById('file-upload-input').click()">
+                  <div class="w-16 h-16 rounded-full bg-surface-card flex items-center justify-center text-primary shadow-sm mb-4 group-hover:scale-105 transition-transform">
+                    <span class="material-symbols-outlined text-[32px]">photo_camera_front</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md text-text-primary mb-1">Перетягніть фотографії сюди</h4>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-4 max-w-xs">
+                    Підтримуємо JPG, PNG, HEIC або PDF до 50 МБ. Можна вибрати кілька файлів одразу.
+                  </p>
+                  <label class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-card text-text-primary font-label-md text-label-md shadow-sm hover:bg-surface-container transition-colors cursor-pointer" onclick="event.stopPropagation()">
+                    <span class="material-symbols-outlined text-[18px] text-primary">upload_file</span>
+                    <span>Обрати файли на пристрої</span>
+                    <input id="file-upload-input" accept="image/*,.pdf" class="hidden" multiple="" onchange="handleFileSelect(event)" type="file">
+                  </label>
+                  <div class="mt-3 font-body-sm text-[12px] text-brand-amber-dark font-semibold hidden" id="file-status"></div>
+                </div>
+
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div class="flex items-center gap-2 text-text-muted font-body-sm text-[12px]">
+                    <span class="material-symbols-outlined text-[16px]">lock</span>
+                    <span>Конфіденційність гарантована. Файли не передаються третім особам.</span>
+                  </div>
+                  <button class="w-full sm:w-auto px-6 py-3 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md font-bold shadow-md hover:bg-brand-amber-dark hover:text-on-primary transition-all" onclick="submitQuickOrder()" type="button">
+                    Надіслати на прорахунок
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. POPULAR PHOTO GIFTS (E-COMMERCE GRID) ==================== -->
+      <section class="w-full py-16 bg-surface" id="gifts-catalog">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold block mb-1">Популярні подарунки</span>
+              <h2 class="font-headline-lg text-headline-lg text-text-primary">Зігрійте спогадами найрідніших</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-body-sm text-body-sm text-text-secondary">Безкоштовна доставка сувенірів від 5 кг</span>
+              <span class="material-symbols-outlined text-primary text-[20px]">local_shipping</span>
+            </div>
+          </div>
+
+          <!-- 6-item Product Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Product 1: Mug Chameleon -->
+            <div class="bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
+                  <img alt="Чашка-Хамелеон з вашим фото" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkDovHXMe_7FKz1EinrhCftntrhjl5DW_4FQO5s4KGgQgW5IUbx9vP56yvYFgeqAgyDCWfKV3BGbFF05FdbNSsAU8AQNC0RcbXuQL5-YJqzaIOgYS-PEjFqA9Pwn2EAGX_GOf7xfK3zEYopLDNLkmsMUFB3OWj757igmb-1tu8BKK614Q8nNwFKaqFJC1CPCNoNI_3ydaJECqLPEv7RKEr3W8WDGddyNT9uxJYOY-o_XNf-Ao_oAqjow">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-amber-light text-brand-amber-dark font-label-sm text-label-sm font-bold shadow-sm">Хіт продажу</span>
+                </div>
+                <div class="flex items-center gap-1 text-brand-amber-dark text-[13px] mb-1">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-bold">4.9</span>
+                  <span class="text-text-muted font-body-sm text-[12px]">(142 відгуки)</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-text-primary mb-1">Чашка-Хамелеон з вашим фото</h3>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4 line-clamp-2">
+                  При наливанні окропу темне покриття стає прозорим і відкриває надруковану фотографію.
+                </p>
+              </div>
+              <div class="pt-2">
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="font-headline-sm text-headline-sm text-text-primary font-bold">280 ₴</span>
+                  <span class="font-body-sm text-[12px] text-text-muted">від 30 хв</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="orderGiftItem('Чашка-Хамелеон з вашим фото')" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-label-sm text-label-sm transition-colors text-center" type="button">Створити макет</button>
+                  <button onclick="orderGiftItem('Чашка-Хамелеон з вашим фото')" class="py-2.5 px-3 rounded-xl bg-primary-container hover:bg-brand-amber-dark text-on-primary-container hover:text-on-primary font-label-sm text-label-sm font-bold transition-colors text-center" type="button">В кошик</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 2: Sequin Pillow -->
+            <div class="bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
+                  <img alt="Фотоподушка з паєтками" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCd2iaGT5WslY3IzO6dn0TXsq5qRwkF_wY1hYvzEkMRHEt0fD4AHeO2LYS0RQBPcfoEGErRO_-wOxtALAlnFz0JWzw8BILr88sP-D5xcxtJDU9MUWPJAcQ1Lo6s2iqeUm2YUSjTh3bN687xB1dAxgUKu8kb5pY3G91iynpXFrCwH16aW2urVhaJhJ5i1bs92-nOJZ5xCy53Vi2OxsS5NZsE8MSfxPMZMwbuEZe0eblKqYSSN3jhipkbA">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-shutter-coral-light text-tertiary font-label-sm text-label-sm font-bold shadow-sm">Для закоханих</span>
+                </div>
+                <div class="flex items-center gap-1 text-brand-amber-dark text-[13px] mb-1">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-bold">5.0</span>
+                  <span class="text-text-muted font-body-sm text-[12px]">(89 відгуків)</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-text-primary mb-1">Фотоподушка з паєтками</h3>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4 line-clamp-2">
+                  Двосторонні паєтки (золото, срібло або червоний). Проведіть рукою — і з'явиться фотографія.
+                </p>
+              </div>
+              <div class="pt-2">
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="font-headline-sm text-headline-sm text-text-primary font-bold">450 ₴</span>
+                  <span class="font-body-sm text-[12px] text-text-muted">1 день</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="orderGiftItem('Фотоподушка з паєтками')" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-label-sm text-label-sm transition-colors text-center" type="button">Створити макет</button>
+                  <button onclick="orderGiftItem('Фотоподушка з паєтками')" class="py-2.5 px-3 rounded-xl bg-primary-container hover:bg-brand-amber-dark text-on-primary-container hover:text-on-primary font-label-sm text-label-sm font-bold transition-colors text-center" type="button">В кошик</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 3: Canvas 40x60 -->
+            <div class="bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
+                  <img alt="Картина на полотні 40х60" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9CVStykRVBRK0uvnJDzZZ3wc3iOtt8jB4GkGRcaLFCXkrMPRPbvrgV47tnDgE6RCW9mNNDBqRFjMTaS8wALR2aRLZRl3styBF5aW9A6yZx4R0NBgEHdAW_FpSoj4jnbzNnmb6HsTzrF2jwY974oqPR9GuZfrESESQsRnERXhDrG3imjTBkZoZGWT0ATdVopQcTvmZuUTHi0T3P76tFPfiZ_UoZNo3CoRv8pe4aLmbOj9orZq4wYtIpQ">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-amber-light text-brand-amber-dark font-label-sm text-label-sm font-bold shadow-sm">Хіт інтер'єру</span>
+                </div>
+                <div class="flex items-center gap-1 text-brand-amber-dark text-[13px] mb-1">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-bold">4.9</span>
+                  <span class="text-text-muted font-body-sm text-[12px]">(230 відгуків)</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-text-primary mb-1">Картина на полотні 40х60</h3>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4 line-clamp-2">
+                  Сосновий підрамник, натуральне полотно 380 г/м², захисний акриловий лак та підвіс.
+                </p>
+              </div>
+              <div class="pt-2">
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="font-headline-sm text-headline-sm text-text-primary font-bold">590 ₴</span>
+                  <span class="font-body-sm text-[12px] text-text-muted">1-2 дні</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="orderGiftItem('Картина на полотні 40х60')" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-label-sm text-label-sm transition-colors text-center" type="button">Створити макет</button>
+                  <button onclick="orderGiftItem('Картина на полотні 40х60')" class="py-2.5 px-3 rounded-xl bg-primary-container hover:bg-brand-amber-dark text-on-primary-container hover:text-on-primary font-label-sm text-label-sm font-bold transition-colors text-center" type="button">В кошик</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 4: Magnets Set -->
+            <div class="bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
+                  <img alt="Набір фотомагнітів (6 шт)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuYbqjrPkQUXgfWnCx1Y_43JfVIWvB7JlpaC5fczPHjobq2NpaVXJ760ibi5cGnbMHyMrYK5KzNinyqZFh7EZwVziftl6rMTxAvd0bSjX5GC57ZeC6RgwZzQvrLPA_-NwFVMJTAUgLnhpz0Bsjai2pc8Wiah7SkuNPnw9ZUPy3KpNsY6nQrimOjEwQhg3b-iHg8oun7rQx2BCGmeGfUtkOI8tuHkzXv26tiE16lFzijYjV3fn1H_CnvA">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-shutter-sky-light text-text-primary font-label-sm text-label-sm font-bold shadow-sm">Швидкий подарунок</span>
+                </div>
+                <div class="flex items-center gap-1 text-brand-amber-dark text-[13px] mb-1">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-bold">4.8</span>
+                  <span class="text-text-muted font-body-sm text-[12px]">(67 відгуків)</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-text-primary mb-1">Набір фотомагнітів (6 шт)</h3>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4 line-clamp-2">
+                  Гнучкий вініловий магніт з міцною ламінацією. Розмір 7х7 см або 10х10 см.
+                </p>
+              </div>
+              <div class="pt-2">
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="font-headline-sm text-headline-sm text-text-primary font-bold">210 ₴</span>
+                  <span class="font-body-sm text-[12px] text-text-muted">від 20 хв</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="orderGiftItem('Набір фотомагнітів (6 шт)')" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-label-sm text-label-sm transition-colors text-center" type="button">Створити макет</button>
+                  <button onclick="orderGiftItem('Набір фотомагнітів (6 шт)')" class="py-2.5 px-3 rounded-xl bg-primary-container hover:bg-brand-amber-dark text-on-primary-container hover:text-on-primary font-label-sm text-label-sm font-bold transition-colors text-center" type="button">В кошик</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 5: Phone Case -->
+            <div class="bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
+                  <img alt="Іменний чохол з принтом" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkCtazoOU9ga1NTm2wsB2yx9Tzh-bQg4LDeWCIoXAAAZJki8R41BsjcKGP-yFZ4-eZM79C_kzDQ5GMhuUK2-1579sv-CMhloehXKjr452eLUTyrvfY_xz-LOt6ID_zT7eEvQRjhmVwDMw1aQLNNgYti_VjDKDslZzDxjq6U96H2t2y0Q6RqVRcWZGeUpsr35TP0HfSKpzr3ZhLXR98L_p7b1_qY1XTGd0DLd0eExAbXY0Npum3bJFopQ">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-secondary-fixed text-text-primary font-label-sm text-label-sm font-bold shadow-sm">Для смартфонів</span>
+                </div>
+                <div class="flex items-center gap-1 text-brand-amber-dark text-[13px] mb-1">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-bold">4.9</span>
+                  <span class="text-text-muted font-body-sm text-[12px]">(114 відгуків)</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-text-primary mb-1">Іменний чохол з принтом</h3>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4 line-clamp-2">
+                  УФ-друк найвищої міцності для Apple iPhone, Samsung, Xiaomi та інших моделей.
+                </p>
+              </div>
+              <div class="pt-2">
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="font-headline-sm text-headline-sm text-text-primary font-bold">320 ₴</span>
+                  <span class="font-body-sm text-[12px] text-text-muted">1 день</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="orderGiftItem('Іменний чохол з принтом')" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-label-sm text-label-sm transition-colors text-center" type="button">Створити макет</button>
+                  <button onclick="orderGiftItem('Іменний чохол з принтом')" class="py-2.5 px-3 rounded-xl bg-primary-container hover:bg-brand-amber-dark text-on-primary-container hover:text-on-primary font-label-sm text-label-sm font-bold transition-colors text-center" type="button">В кошик</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 6: Photo Puzzle -->
+            <div class="bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+              <div>
+                <div class="relative aspect-square rounded-xl overflow-hidden mb-4 bg-surface-container-low">
+                  <img alt="Фотопазл формат А4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0VWVzQhngOq7mvNyMyhgQsGB7_Wjcd2fUyGvejCpPO84BniiBqSOw2S3ye_bv9p6lbJi0isLbdljAVtGWGsDf55VKhFiH-RwG5YrtAb0Qjt1Qu0LC_ixkGll4tOAMjxlkxnOoqwUedR4EnhKau3icbj091pEL-cWdJkifBEzoaUh6mmlT0pQBg76H1-AJnpzC-azlBq01nyoa_uzGlILVlC4OtBVXtMji5fEopsujOE6SsVMVfHTMZw">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-amber-light text-brand-amber-dark font-label-sm text-label-sm font-bold shadow-sm">Для всієї родини</span>
+                </div>
+                <div class="flex items-center gap-1 text-brand-amber-dark text-[13px] mb-1">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-bold">4.8</span>
+                  <span class="text-text-muted font-body-sm text-[12px]">(51 відгук)</span>
+                </div>
+                <h3 class="font-title-md text-title-md text-text-primary mb-1">Фотопазл формат А4</h3>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-4 line-clamp-2">
+                  120 елементів, щільний картон з глянцевою поверхнею. Пакується у фірмову коробку.
+                </p>
+              </div>
+              <div class="pt-2">
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="font-headline-sm text-headline-sm text-text-primary font-bold">260 ₴</span>
+                  <span class="font-body-sm text-[12px] text-text-muted">від 40 хв</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="orderGiftItem('Фотопазл формат А4')" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-label-sm text-label-sm transition-colors text-center" type="button">Створити макет</button>
+                  <button onclick="orderGiftItem('Фотопазл формат А4')" class="py-2.5 px-3 rounded-xl bg-primary-container hover:bg-brand-amber-dark text-on-primary-container hover:text-on-primary font-label-sm text-label-sm font-bold transition-colors text-center" type="button">В кошик</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. HOW IT WORKS (3 SIMPLE STEPS) ==================== -->
+      <section class="w-full py-16 bg-surface-bright">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center max-w-xl mx-auto mb-14">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold block mb-1">Зручно та швидко</span>
+            <h2 class="font-headline-lg text-headline-lg text-text-primary">Як працює замовлення у МІГ</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            <!-- Step 1 -->
+            <div class="bg-surface-card rounded-2xl p-8 shadow-sm flex flex-col items-start relative">
+              <div class="w-12 h-12 rounded-2xl bg-brand-amber-light text-brand-amber-dark font-display text-[22px] font-bold flex items-center justify-center mb-6">
+                01
+              </div>
+              <h3 class="font-title-md text-title-md text-text-primary mb-2">Оберіть послугу або фото</h3>
+              <p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+                Завітайте у будь-яку з наших студій біля метро або завантажте знімки через форму онлайн-замовлення чи у Telegram/Viber.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-surface-card rounded-2xl p-8 shadow-sm flex flex-col items-start relative">
+              <div class="w-12 h-12 rounded-2xl bg-shutter-sky-light text-text-primary font-display text-[22px] font-bold flex items-center justify-center mb-6">
+                02
+              </div>
+              <h3 class="font-title-md text-title-md text-text-primary mb-2">Безкоштовна перевірка та макет</h3>
+              <p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+                Професійний дизайнер перевірить роздільну здатність, здійснить корекцію кольору та узгодить макет перед друком.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-surface-card rounded-2xl p-8 shadow-sm flex flex-col items-start relative">
+              <div class="w-12 h-12 rounded-2xl bg-secondary-fixed text-text-primary font-display text-[22px] font-bold flex items-center justify-center mb-6">
+                03
+              </div>
+              <h3 class="font-title-md text-title-md text-text-primary mb-2">Швидке отримання замовлення</h3>
+              <p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+                Заберіть готове замовлення через 10–30 хвилин у зручній філії Києва або отримайте доставку кур'єром чи на поштове відділення.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. INTERACTIVE KYIV BRANCH MAP & SELECTOR ==================== -->
+      <section class="w-full py-16 bg-surface" id="studios-map">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low text-text-primary font-label-sm text-label-sm mb-2">
+                <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                <span>Всі 6 студій працюють стабільно з генераторами</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg text-text-primary">Локації фотоательє МІГ у Києві</h2>
+            </div>
+            <p class="font-body-md text-body-md text-text-secondary max-w-md">
+              Зручне розташування прямо біля виходів із ключових станцій метро на Правому та Лівому берегах.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Interactive Branch Selector (6 Locations) -->
+            <div class="lg:col-span-6 space-y-3">
+              <!-- Branch 1: Метроград -->
+              <div class="branch-card cursor-pointer p-4 rounded-2xl bg-brand-amber-light/30 shadow-md hover:shadow-md transition-all flex items-start gap-4" id="branch-metrograd" onclick="selectBranch('metrograd', 'ТЦ Метроград, Бессарабська площа, Київ')">
+                <div class="w-10 h-10 rounded-xl bg-brand-amber-light text-brand-amber-dark flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">subway</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between mb-0.5">
+                    <h4 class="font-title-md text-title-md text-text-primary">Метроград (Бессарабка)</h4>
+                    <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-primary">Центр</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-1">м. Хрещатик / Театральна / Пл. Українських Героїв, ТЦ Метроград</p>
+                  <div class="flex items-center gap-4 text-[12px] text-text-muted">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>Пн-Пт 9:00 - 18:00</span>
+                    <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[14px]">call</span>+380 44 332 70 72</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 2: Лівобережна -->
+              <div class="branch-card cursor-pointer p-4 rounded-2xl bg-surface-card shadow-sm hover:shadow-md transition-all flex items-start gap-4" id="branch-livoberezhna" onclick="selectBranch('livoberezhna', 'вулиця Раїси Окіпної, 4, м. Лівобережна, Київ')">
+                <div class="w-10 h-10 rounded-xl bg-surface-container text-text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">subway</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between mb-0.5">
+                    <h4 class="font-title-md text-title-md text-text-primary">м. Лівобережна</h4>
+                    <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary">Лівий берег</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-1">вул. Раїси Окіпної (2 хвилини від виходу з метро)</p>
+                  <div class="flex items-center gap-4 text-[12px] text-text-muted">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>Пн-Пт 9:00 - 18:00</span>
+                    <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[14px]">call</span>+380 99 360 56 11</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 3: Шулявська -->
+              <div class="branch-card cursor-pointer p-4 rounded-2xl bg-surface-card shadow-sm hover:shadow-md transition-all flex items-start gap-4" id="branch-shuliavska" onclick="selectBranch('shuliavska', 'проспект Берестейський, 68/1, м. Шулявська, Київ')">
+                <div class="w-10 h-10 rounded-xl bg-surface-container text-text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">subway</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between mb-0.5">
+                    <h4 class="font-title-md text-title-md text-text-primary">м. Шулявська</h4>
+                    <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary">Правий берег</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-1">просп. Берестейський (Перемоги), біля метро</p>
+                  <div class="flex items-center gap-4 text-[12px] text-text-muted">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>Пн-Пт 9:00 - 18:00</span>
+                    <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[14px]">call</span>+380 96 011 50 48</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 4: Золоті Ворота -->
+              <div class="branch-card cursor-pointer p-4 rounded-2xl bg-surface-card shadow-sm hover:shadow-md transition-all flex items-start gap-4" id="branch-franko" onclick="selectBranch('franko', 'вулиця Івана Франка, 26, м. Золоті Ворота, Київ')">
+                <div class="w-10 h-10 rounded-xl bg-surface-container text-text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">subway</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between mb-0.5">
+                    <h4 class="font-title-md text-title-md text-text-primary">м. Золоті Ворота</h4>
+                    <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-primary">Історичний центр</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-1">вул. Івана Франка (затишна студія)</p>
+                  <div class="flex items-center gap-4 text-[12px] text-text-muted">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>Пн-Пт 9:00 - 18:00</span>
+                    <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[14px]">call</span>+380 44 332 70 72</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 5: Лук'янівська -->
+              <div class="branch-card cursor-pointer p-4 rounded-2xl bg-surface-card shadow-sm hover:shadow-md transition-all flex items-start gap-4" id="branch-lukianivska" onclick="selectBranch('lukianivska', 'вулиця Дегтярівська, 8А, м. Лук\'янівська, Київ')">
+                <div class="w-10 h-10 rounded-xl bg-surface-container text-text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">subway</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between mb-0.5">
+                    <h4 class="font-title-md text-title-md text-text-primary">м. Лук'янівська</h4>
+                    <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary">Правий берег</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-1">вул. Дегтярівська (поряд із метро)</p>
+                  <div class="flex items-center gap-4 text-[12px] text-text-muted">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>Пн-Пт 9:00 - 18:00</span>
+                    <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[14px]">call</span>+380 99 360 56 11</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch 6: Троєщина -->
+              <div class="branch-card cursor-pointer p-4 rounded-2xl bg-surface-card shadow-sm hover:shadow-md transition-all flex items-start gap-4" id="branch-troieshchyna" onclick="selectBranch('troieshchyna', 'проспект Червоної Калини, 75/2, Троєщина, Київ')">
+                <div class="w-10 h-10 rounded-xl bg-surface-container text-text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">directions_bus</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between mb-0.5">
+                    <h4 class="font-title-md text-title-md text-text-primary">ж/м Троєщина</h4>
+                    <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary">Деснянський р-н</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-text-secondary mb-1">просп. Червоної Калини (колишній Маяковського)</p>
+                  <div class="flex items-center gap-4 text-[12px] text-text-muted">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>Пн-Пт 9:00 - 18:00</span>
+                    <span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[14px]">call</span>+380 96 011 50 48</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Static Map View + Branch Detail Overlay -->
+            <div class="lg:col-span-6 flex flex-col gap-4">
+              <div class="bg-surface-card rounded-2xl overflow-hidden shadow-lg p-3 relative">
+                <div class="w-full h-80 rounded-xl bg-cover bg-center relative" data-location="ТЦ Метроград, Бессарабська площа, Київ" id="branch-map-container" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_jDsc2QtI77mJ6rf2mpBvqK4GE7ceSD6oSAb2ZUgp8-OBJ91SCJJPDRK6UNHcvM5wAXeKROXMSMPHxjuwqHyK3xRXSpx64xOQQhlXGz0j7H7FrN63mNM0jhcBrJwx8kMwywbJDn9w8O-rXX-o_vtwhdMKuEhscPW6KjfuJam5Mc3PBEYgjIQpi_B0zTtzA83t3yMuA6jHltnImGpF9VaIz1tNSy38DSIu0mBgYfClM1VYZwYCVIlEZQ')">
+                  <div class="absolute bottom-3 left-3 right-3 bg-surface-card/95 backdrop-blur-md p-3.5 rounded-xl shadow-md flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="material-symbols-outlined text-brand-amber-dark text-[22px] shrink-0">location_on</span>
+                      <div class="min-w-0">
+                        <span class="text-[11px] font-label-sm text-text-muted uppercase block">Обрана локація:</span>
+                        <span id="selected-branch-label" class="font-label-md text-text-primary font-bold truncate block">ТЦ Метроград, Бессарабська площа, Київ</span>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-label-sm text-[11px] shrink-0">Відчинено</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Direct Messenger Quick Contact Card -->
+              <div class="p-6 rounded-2xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <div class="font-title-md text-title-md text-text-primary">Потрібна термінова консультація?</div>
+                  <p class="font-body-sm text-body-sm text-text-secondary">Надішліть фото чи запитання напряму адміністратору студії</p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-card text-text-primary font-label-md text-label-md shadow-sm hover:bg-surface-container transition-colors" href="https://t.me/" rel="noopener" target="_blank">
+                    <span class="material-symbols-outlined text-primary text-[18px]">send</span>
+                    <span>Telegram</span>
+                  </a>
+                  <a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md font-bold shadow-sm hover:bg-brand-amber-dark hover:text-on-primary transition-colors" href="tel:+380443327072">
+                    <span class="material-symbols-outlined text-[18px]">call</span>
+                    <span>Зателефонувати</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABOUT US SECTION (ПРО ФОТОАТЕЛЬЄ МІГ) ==================== -->
+      <section class="w-full py-16 bg-surface-bright border-t border-border-subtle" id="about-us">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-amber-light text-brand-amber-dark font-label-sm text-label-sm font-bold">
+                <span class="material-symbols-outlined text-[16px]">verified</span>
+                <span>15+ РОКІВ ДОСВІДУ В КИЄВІ</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">
+                Про фотоательє МІГ: точність кожного кадру та турбота про клієнта
+              </h2>
+              <p class="font-body-lg text-body-lg text-text-secondary leading-relaxed">
+                З 2009 року ми щодня допомагаємо киянам зберігати цінні спогади та оперативно вирішувати термінові завдання. Від офіційних біометричних фото для паспорта чи візи до складних художніх подарунків і делікатної реставрації столітніх знімків — ми працюємо з любов'ю до деталей.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-2xl bg-surface-card shadow-sm border border-border-subtle">
+                  <div class="w-10 h-10 rounded-xl bg-brand-amber-light text-brand-amber-dark flex items-center justify-center mb-3">
+                    <span class="material-symbols-outlined text-[22px]">timer</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md text-text-primary mb-1">Швидкість 5–10 хв</h4>
+                  <p class="font-body-sm text-body-sm text-text-secondary">Фото на документи робиться та друкується безпосередньо у вашій присутності без черг.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-surface-card shadow-sm border border-border-subtle">
+                  <div class="w-10 h-10 rounded-xl bg-shutter-sky-light text-text-primary flex items-center justify-center mb-3">
+                    <span class="material-symbols-outlined text-[22px]">offline_bolt</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md text-text-primary mb-1">Світло без зупинок</h4>
+                  <p class="font-body-sm text-body-sm text-text-secondary">Усі 6 локацій оснащені потужними генераторами та стабільним Starlink-зв'язком.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-surface-card shadow-sm border border-border-subtle">
+                  <div class="w-10 h-10 rounded-xl bg-secondary-fixed text-text-primary flex items-center justify-center mb-3">
+                    <span class="material-symbols-outlined text-[22px]">tune</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md text-text-primary mb-1">Еталонна ретуш</h4>
+                  <p class="font-body-sm text-body-sm text-text-secondary">Калібровані монітори та професійна кольорокорекція для бездоганного природного тону.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-surface-card shadow-sm border border-border-subtle">
+                  <div class="w-10 h-10 rounded-xl bg-shutter-coral-light text-tertiary flex items-center justify-center mb-3">
+                    <span class="material-symbols-outlined text-[22px]">gavel</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md text-text-primary mb-1">100% гарантія ICAO</h4>
+                  <p class="font-body-sm text-body-sm text-text-secondary">Фото суворо відповідають стандартам МВС, посольств США, Канади, країн Шенгену.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 relative">
+              <div class="bg-surface-card p-6 rounded-3xl shadow-xl border border-border-subtle relative overflow-hidden">
+                <div class="flex items-center gap-4 mb-6 pb-6 border-b border-border-subtle">
+                  <img alt="Лого МІГ" class="w-16 h-16 object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTduJAYhyq0gl9SsrWIgh1Fe4SgCPaxyTZx8lppgAY3unMuu-zvXjEtxrV6A_-l4U3F2-IDvAodRtkQlluuDPj7fGRPovEGZSxoHmaKrE7eS7NJBkuoG_bBq-ozLM4REIN8OmtIz76POUUaLa0bJ2_7ViUh1yY6YxZtJzR-cLs3s1CsJjqJpYY694ZHiIrXtDD9W2bIq5GZSrY9NKTsemfli56dA-lkOxM3cKB_AZp2ysOeRRIga2Z1A">
+                  <div>
+                    <h3 class="font-headline-sm text-headline-sm text-text-primary leading-tight">Фотолабораторія МІГ</h3>
+                    <p class="font-body-sm text-body-sm text-text-secondary">Сучасне друкарське та оптичне обладнання</p>
+                  </div>
+                </div>
+                <div class="space-y-4 font-body-md text-body-md text-text-secondary">
+                  <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+                    <div><strong class="text-text-primary">Лабораторний фотодрук:</strong> використовуємо професійний фотопапір Fuji Crystal Archive та пігментні чорнила Epson UltraChrome, які не вицвітають десятиліттями.</div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+                    <div><strong class="text-text-primary">Оцифрування аналогових архівів:</strong> переводимо у цифру фотоплівки 35 мм, слайди та відеокасети формату VHS, Video8, MiniDV.</div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+                    <div><strong class="text-text-primary">Постпрес-послуги:</strong> глянцева й матова ламінація від кишенькових документів до А3+, зшивання дипломів і презентацій.</div>
+                  </div>
+                </div>
+                <div class="mt-8 p-4 rounded-2xl bg-brand-amber-light text-brand-amber-dark flex items-center justify-between gap-4">
+                  <div>
+                    <div class="font-label-md text-label-md font-bold text-[#0b1c30]">Маєте особливий запит?</div>
+                    <div class="font-body-sm text-[12px] text-on-surface-variant">Наші технологи готові підібрати індивідуальне рішення</div>
+                  </div>
+                  <a class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold shadow-sm hover:bg-brand-amber-dark hover:text-white transition-colors shrink-0" href="#quick-calculator">
+                    Запитати майстра
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== COMPREHENSIVE CONTACTS & 6 BRANCHES SECTION ==================== -->
+      <section class="w-full py-16 bg-surface" id="contacts-section">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold block mb-1">Контакти та філії</span>
+              <h2 class="font-headline-lg text-headline-lg text-text-primary">6 фотоательє МІГ біля станцій метро Києва</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md font-bold shadow-sm hover:bg-brand-amber-dark hover:text-white transition-colors" href="tel:+380443327072">
+                <span class="material-symbols-outlined text-[18px]">call</span>
+                <span>Гаряча лінія: (044) 332-70-72</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Branch Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            <!-- Branch 1 -->
+            <div class="bg-surface-card rounded-2xl p-5 shadow-sm border border-border-subtle hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-brand-amber-light text-brand-amber-dark flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]">subway</span>
+                    </span>
+                    <h3 class="font-title-md text-title-md text-text-primary">Метроград (Бессарабка)</h3>
+                  </div>
+                  <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-bold">Центр</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-3">Бессарабська площа, ТЦ Метроград (Квартал Подарунків, перехід між м. Хрещатик та пл. Українських Героїв)</p>
+                <div class="space-y-1.5 font-body-sm text-[13px] text-text-secondary mb-4">
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span><span>Пн-Пт: 09:00 – 18:00, Сб: 10:00 – 16:00</span></div>
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">call</span><a class="hover:text-primary font-semibold" href="tel:+380443327072">+380 44 332 70 72</a></div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+                <span class="text-[11px] font-label-sm text-text-muted flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Генератор працює</span>
+                <a class="font-label-sm text-[12px] text-primary font-bold hover:underline flex items-center gap-1" href="https://t.me/" target="_blank">Telegram <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+              </div>
+            </div>
+
+            <!-- Branch 2 -->
+            <div class="bg-surface-card rounded-2xl p-5 shadow-sm border border-border-subtle hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-surface-container text-text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]">subway</span>
+                    </span>
+                    <h3 class="font-title-md text-title-md text-text-primary">м. Лівобережна</h3>
+                  </div>
+                  <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary font-bold">Лівий берег</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-3">вул. Раїси Окіпної, 4 (2 хвилини від виходу з метро Лівобережна, орієнтир — аптека)</p>
+                <div class="space-y-1.5 font-body-sm text-[13px] text-text-secondary mb-4">
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span><span>Пн-Пт: 09:00 – 18:00, Сб: 10:00 – 15:00</span></div>
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">call</span><a class="hover:text-primary font-semibold" href="tel:+380993605611">+380 99 360 56 11</a></div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+                <span class="text-[11px] font-label-sm text-text-muted flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Генератор працює</span>
+                <a class="font-label-sm text-[12px] text-primary font-bold hover:underline flex items-center gap-1" href="https://t.me/" target="_blank">Telegram <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+              </div>
+            </div>
+
+            <!-- Branch 3 -->
+            <div class="bg-surface-card rounded-2xl p-5 shadow-sm border border-border-subtle hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-surface-container text-text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]">subway</span>
+                    </span>
+                    <h3 class="font-title-md text-title-md text-text-primary">м. Шулявська</h3>
+                  </div>
+                  <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary font-bold">Правий берег</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-3">просп. Берестейський (Перемоги), 68/1 (навпроти виходу з метро Шулявська)</p>
+                <div class="space-y-1.5 font-body-sm text-[13px] text-text-secondary mb-4">
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span><span>Пн-Пт: 09:00 – 18:00</span></div>
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">call</span><a class="hover:text-primary font-semibold" href="tel:+380960115048">+380 96 011 50 48</a></div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+                <span class="text-[11px] font-label-sm text-text-muted flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Генератор працює</span>
+                <a class="font-label-sm text-[12px] text-primary font-bold hover:underline flex items-center gap-1" href="https://t.me/" target="_blank">Telegram <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+              </div>
+            </div>
+
+            <!-- Branch 4 -->
+            <div class="bg-surface-card rounded-2xl p-5 shadow-sm border border-border-subtle hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-surface-container text-text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]">subway</span>
+                    </span>
+                    <h3 class="font-title-md text-title-md text-text-primary">м. Золоті Ворота</h3>
+                  </div>
+                  <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-bold">Історичний центр</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-3">вул. Івана Франка, 26 (3 хвилини від Золотих Воріт / м. Університет)</p>
+                <div class="space-y-1.5 font-body-sm text-[13px] text-text-secondary mb-4">
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span><span>Пн-Пт: 09:00 – 18:00</span></div>
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">call</span><a class="hover:text-primary font-semibold" href="tel:+380443327072">+380 44 332 70 72</a></div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+                <span class="text-[11px] font-label-sm text-text-muted flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Генератор працює</span>
+                <a class="font-label-sm text-[12px] text-primary font-bold hover:underline flex items-center gap-1" href="https://t.me/" target="_blank">Telegram <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+              </div>
+            </div>
+
+            <!-- Branch 5 -->
+            <div class="bg-surface-card rounded-2xl p-5 shadow-sm border border-border-subtle hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-surface-container text-text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]">subway</span>
+                    </span>
+                    <h3 class="font-title-md text-title-md text-text-primary">м. Лук'янівська</h3>
+                  </div>
+                  <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary font-bold">Правий берег</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-3">вул. Дегтярівська, 8А (біля Лук'янівського ринку та зупинки трамваю)</p>
+                <div class="space-y-1.5 font-body-sm text-[13px] text-text-secondary mb-4">
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span><span>Пн-Пт: 09:00 – 18:00</span></div>
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">call</span><a class="hover:text-primary font-semibold" href="tel:+380993605611">+380 99 360 56 11</a></div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+                <span class="text-[11px] font-label-sm text-text-muted flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Генератор працює</span>
+                <a class="font-label-sm text-[12px] text-primary font-bold hover:underline flex items-center gap-1" href="https://t.me/" target="_blank">Telegram <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+              </div>
+            </div>
+
+            <!-- Branch 6 -->
+            <div class="bg-surface-card rounded-2xl p-5 shadow-sm border border-border-subtle hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-surface-container text-text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]">directions_bus</span>
+                    </span>
+                    <h3 class="font-title-md text-title-md text-text-primary">ж/м Троєщина</h3>
+                  </div>
+                  <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container-low text-text-secondary font-bold">Деснянський р-н</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-secondary mb-3">просп. Червоної Калини (колишній Маяковського), 75/2 (зручний під'їзд, паркінг)</p>
+                <div class="space-y-1.5 font-body-sm text-[13px] text-text-secondary mb-4">
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span><span>Пн-Пт: 09:00 – 18:00</span></div>
+                  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">call</span><a class="hover:text-primary font-semibold" href="tel:+380960115048">+380 96 011 50 48</a></div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+                <span class="text-[11px] font-label-sm text-text-muted flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Генератор працює</span>
+                <a class="font-label-sm text-[12px] text-primary font-bold hover:underline flex items-center gap-1" href="https://t.me/" target="_blank">Telegram <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Messenger Direct Action Banner -->
+          <div class="p-6 rounded-2xl bg-surface-card border border-border-subtle flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-amber-light text-brand-amber-dark flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]">chat</span>
+              </div>
+              <div>
+                <h4 class="font-title-md text-title-md text-text-primary">Швидка відправка файлів у Telegram або Viber</h4>
+                <p class="font-body-sm text-body-sm text-text-secondary">Надсилайте ваші фотографії безпосередньо менеджеру для швидкої консультації та друку</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 w-full md:w-auto">
+              <a class="flex-1 md:flex-none px-5 py-3 rounded-xl bg-[#0088cc] text-white font-label-md text-label-md font-bold shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2" href="https://t.me/" rel="noopener" target="_blank">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+                <span>Telegram-чат</span>
+              </a>
+              <a class="flex-1 md:flex-none px-5 py-3 rounded-xl bg-[#7360f2] text-white font-label-md text-label-md font-bold shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2" href="viber://chat?number=%2B380993605611">
+                <span class="material-symbols-outlined text-[18px]">forum</span>
+                <span>Viber</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. REVIEWS SECTION ==================== -->
+      <section class="w-full py-16 bg-surface-bright">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold block mb-1">Справжні відгуки</span>
+              <h2 class="font-headline-lg text-headline-lg text-text-primary">Що кажуть кияни про МІГ</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex text-brand-amber-dark">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+              </div>
+              <span class="font-label-md text-label-md text-text-primary font-bold">4.9 / 5.0 на картах Google</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1 text-brand-amber-dark mb-4">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-text-primary mb-6 leading-relaxed">
+                  «Робила фото на американську візу в Метрограді. Зробили рівно за 7 хвилин, фотограф знає всі точні параметри білого фону та пропорцій обличчя. У посольстві прийняли без жодних питань!»
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-2">
+                <div class="w-10 h-10 rounded-full bg-brand-amber-light text-brand-amber-dark font-label-md text-label-md font-bold flex items-center justify-center shrink-0">
+                  ОК
+                </div>
+                <div>
+                  <div class="font-label-md text-label-md text-text-primary">Оксана Ковальчук</div>
+                  <div class="font-body-sm text-[12px] text-text-muted">Філія «Метроград», Google Maps</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1 text-brand-amber-dark mb-4">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-text-primary mb-6 leading-relaxed">
+                  «Замовляв холст 40х60 на річницю батькам. Дизайнер безкоштовно покращив якість старого фото та прибрав розмиття. Отримав наступного дня на Лівобережній — результат перевершив очікування!»
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-2">
+                <div class="w-10 h-10 rounded-full bg-shutter-sky-light text-text-primary font-label-md text-label-md font-bold flex items-center justify-center shrink-0">
+                  ДМ
+                </div>
+                <div>
+                  <div class="font-label-md text-label-md text-text-primary">Дмитро Мельник</div>
+                  <div class="font-body-sm text-[12px] text-text-muted">Філія «Лівобережна»</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-surface-card rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1 text-brand-amber-dark mb-4">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-text-primary mb-6 leading-relaxed">
+                  «Під час вимкнень світла МІГ на Шулявській став справжнім порятунком. Генератор гуде, камери працюють, надрукували термінові документи та фото для військового квитка за 10 хвилин.»
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-2">
+                <div class="w-10 h-10 rounded-full bg-secondary-fixed text-text-primary font-label-md text-label-md font-bold flex items-center justify-center shrink-0">
+                  АС
+                </div>
+                <div>
+                  <div class="font-label-md text-label-md text-text-primary">Андрій Степанов</div>
+                  <div class="font-body-sm text-[12px] text-text-muted">Філія «Шулявська»</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. MINIMALIST PROMO BANNER ==================== -->
+      <section class="w-full py-12 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="bg-brand-amber-light rounded-3xl p-8 lg:p-12 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 shadow-sm">
+            <!-- Subtle Pattern Backdrop -->
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-primary-container/20 blur-2xl"></div>
+            <div class="relative z-10 max-w-xl text-center lg:text-left">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-card text-brand-amber-dark font-label-sm text-label-sm font-bold mb-4 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">celebration</span>
+                <span>СПЕЦІАЛЬНА ПРОПОЗИЦІЯ ДЛЯ ОНЛАЙН-КЛІЄНТІВ</span>
+              </span>
+              <h2 class="font-headline-lg text-headline-lg text-text-primary mb-3">
+                Знижка 10% на перше замовлення фотоподарунків
+              </h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Введіть промокод при оформленні на сайті або назвіть його адміністратору студії в месенджері.
+              </p>
+            </div>
+            <div class="relative z-10 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+              <div class="px-6 py-3.5 rounded-2xl bg-surface-card font-display text-headline-sm text-text-primary font-extrabold tracking-wider shadow-sm select-all">
+                MIG2025
+              </div>
+              <button class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold shadow-md hover:bg-brand-amber-dark hover:text-on-primary transition-all" id="copy-promo-btn" onclick="copyPromoCode('MIG2025')" type="button">
+                Скопіювати промокод
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="w-full bg-surface-container-low mt-16 pt-16 pb-12 shadow-[0_-1px_8px_rgba(0,0,0,0.02)]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <img alt="Фотоательє МІГ" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTduJAYhyq0gl9SsrWIgh1Fe4SgCPaxyTZx8lppgAY3unMuu-zvXjEtxrV6A_-l4U3F2-IDvAodRtkQlluuDPj7fGRPovEGZSxoHmaKrE7eS7NJBkuoG_bBq-ozLM4REIN8OmtIz76POUUaLa0bJ2_7ViUh1yY6YxZtJzR-cLs3s1CsJjqJpYY694ZHiIrXtDD9W2bIq5GZSrY9NKTsemfli56dA-lkOxM3cKB_AZp2ysOeRRIga2Z1A">
+            <div class="flex flex-col">
+              <span class="font-headline-sm text-headline-sm text-on-surface font-extrabold leading-none">МІГ</span>
+              <span class="font-label-sm text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Фотоательє Київ</span>
+            </div>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+            Мережа сучасних фотоательє у Києві. Термінове фото на документи, широкоформатний фотодрук, пам'ятні фотоподарунки та реставрація знімків найвищої якості.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-title-md text-title-md text-on-surface">Популярні послуги</h3>
+          <ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+            <li><a class="hover:text-primary transition-colors" href="#quick-calculator">Біометричне фото на паспорт</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#quick-calculator">Візове фото (Шенген, США, Green Card)</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#gifts-catalog">Друк на чашках та футболках</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#gifts-catalog">Холсти та настінні панно</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#about-us">Оцифрування плівок та касет</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#about-us">Реставрація старих фото</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-title-md text-title-md text-on-surface">Студії у Києві (Метро)</h3>
+          <ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-brand-amber-dark">subway</span><span>м. Бессарабка (Центр)</span></li>
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-brand-amber-dark">subway</span><span>м. Лівобережна</span></li>
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-brand-amber-dark">subway</span><span>м. Шулявська</span></li>
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-brand-amber-dark">subway</span><span>м. Золоті Ворота</span></li>
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-brand-amber-dark">subway</span><span>м. Лук'янівська</span></li>
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-brand-amber-dark">directions_bus</span><span>ж/м Троєщина</span></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-title-md text-title-md text-on-surface">Оплата та інформація</h3>
+          <ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+            <li><a class="hover:text-primary transition-colors" href="#gifts-catalog">Способи доставки</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#about-us">Правила повернення</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#about-us">Політика конфіденційності</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#about-us">Публічна оферта</a></li>
+          </ul>
+          <div class="pt-3">
+            <span class="font-label-sm text-label-sm text-on-surface-variant block mb-2">Безпечні платежі:</span>
+            <div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+              <span class="px-2 py-1 rounded bg-surface-card shadow-[0_1px_4px_rgba(0,0,0,0.02)]">Privat24</span>
+              <span class="px-2 py-1 rounded bg-surface-card shadow-[0_1px_4px_rgba(0,0,0,0.02)]">Visa</span>
+              <span class="px-2 py-1 rounded bg-surface-card shadow-[0_1px_4px_rgba(0,0,0,0.02)]">Mastercard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-text-muted">
+        <p>© 2025 МІГ Студіо (mig-studio.com.ua). Всі права захищено.</p>
+        <p>Київська мережа оперативних фотоательє</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Client-side Micro-interactions -->
+  <script>
+    let toastTimeout = null;
+
+    function showToast(message, iconName = 'check_circle') {
+      const toast = document.getElementById('custom-toast');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+      if (!toast || !msgEl) return;
+
+      msgEl.innerText = message;
+      if (iconEl) iconEl.innerText = iconName;
+      toast.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        hideToast();
+      }, 4500);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('custom-toast');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    function selectCalcTab(tabKey) {
+      const buttons = document.querySelectorAll('.calc-tab-btn');
+      buttons.forEach(btn => {
+        btn.className = 'calc-tab-btn px-5 py-2.5 rounded-xl font-label-md text-label-md bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-container transition-all whitespace-nowrap';
+      });
+
+      const activeBtn = document.getElementById('tab-btn-' + tabKey);
+      if (activeBtn) {
+        activeBtn.className = 'calc-tab-btn px-5 py-2.5 rounded-xl font-label-md text-label-md bg-primary-container text-on-primary-container font-bold shadow-sm transition-all whitespace-nowrap';
+      }
+
+      const contents = document.querySelectorAll('.calc-content');
+      contents.forEach(cnt => cnt.classList.add('hidden'));
+
+      const activeContent = document.getElementById('calc-content-' + tabKey);
+      if (activeContent) {
+        activeContent.classList.remove('hidden');
+      }
+    }
+
+    function handleFileSelect(event) {
+      const files = event.target.files;
+      const status = document.getElementById('file-status');
+      if (files && files.length > 0 && status) {
+        status.innerText = '✓ Обрано файлів: ' + files.length + ' (' + files[0].name + ')';
+        status.classList.remove('hidden');
+        showToast('Файл «' + files[0].name + '» прикріплено до замовлення!');
+      }
+    }
+
+    function submitQuickOrder() {
+      const phone = document.getElementById('user-phone-quick');
+      if (!phone || !phone.value.trim()) {
+        showToast('Будь ласка, вкажіть ваш контактний номер телефону', 'error');
+        if (phone) phone.focus();
+        return;
+      }
+      showToast('Дякуємо! Наш дизайнер зв’яжеться з вами за номером ' + phone.value + ' протягом 10 хвилин.');
+      phone.value = '';
+    }
+
+    function orderGiftItem(itemName) {
+      const calcSection = document.getElementById('quick-calculator');
+      if (calcSection) {
+        calcSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      showToast('Ви обрали «' + itemName + '». Завантажте фото або залиште телефон для макета!');
+    }
+
+    function selectBranch(branchKey, addressStr) {
+      const cards = document.querySelectorAll('.branch-card');
+      cards.forEach(c => {
+        c.classList.remove('bg-brand-amber-light/30', 'shadow-md');
+        c.classList.add('bg-surface-card');
+      });
+
+      const activeCard = document.getElementById('branch-' + branchKey);
+      if (activeCard) {
+        activeCard.classList.add('bg-brand-amber-light/30', 'shadow-md');
+        activeCard.classList.remove('bg-surface-card');
+      }
+
+      const map = document.getElementById('branch-map-container');
+      if (map) {
+        map.setAttribute('data-location', addressStr);
+      }
+
+      const label = document.getElementById('selected-branch-label');
+      if (label) {
+        label.innerText = addressStr;
+      }
+    }
+
+    function copyPromoCode(code) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('copy-promo-btn');
+        if (btn) {
+          const original = btn.innerText;
+          btn.innerText = 'Скопійовано!';
+          setTimeout(() => { btn.innerText = original; }, 2000);
+        }
+        showToast('Промокод ' + code + ' скопійовано в буфер обміну!');
+      } catch (err) {
+        showToast('Ваш промокод: ' + code);
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
 </body>
 </html>
