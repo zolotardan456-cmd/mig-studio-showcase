@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>MIG STUDIO — фотоподарки с вашими фотографиями</title>
+<meta name="claude:search" content="Кликабельный прототип интернет-магазина фотоателье «Миг» из Киева: главная, каталог с поиском и фильтром, карточка подушки с вариантами и пересчётом цены, корзина, оформление заказа, услуги, фотокниги и контакты. Светлый книжный стиль, адаптивная вёрстка.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Onest:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f2f0ea;--tile:#e3e2dd;--obj:#fbfaf7;--ink:#1d1d1d;--mute:#74726c;--line:#cfccc4;--ok:#2f7a4b;--err:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--tile:#222221;--obj:#d9d7d0;--ink:#ecebe6;--mute:#8f8d87;--line:#333331;--ok:#7ccf9a;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#151515;--tile:#222221;--obj:#d9d7d0;--ink:#ecebe6;--mute:#8f8d87;--line:#333331;--ok:#7ccf9a;--err:#ff8a80}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1:focus{outline:0}
+.serif{font-family:Cormorant,Georgia,"Times New Roman",serif;font-weight:400}
+.proto{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:6px 12px}
+header{display:flex;align-items:center;gap:32px;padding:18px 40px;border-bottom:1px solid var(--line);position:relative}
+.logo{font-size:28px}
+nav{display:flex;gap:24px;font-size:13px;flex:1}
+nav a[aria-current=page]{border-bottom:1px solid currentColor}
+.tools{display:flex;gap:16px;font-size:13px;align-items:center}
+.tools input{background:none;border:0;border-bottom:1px solid var(--ink);color:inherit;font:inherit;width:120px;padding:2px 0}
+a:hover,.lk:hover{opacity:.65}
+.burger{display:none;background:none;border:0;color:inherit;font:inherit;font-size:13px;cursor:pointer;padding:0}
+.btn{display:inline-block;padding:13px 26px;font:700 12px Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;border-radius:0;text-align:center}
+.btn.f{background:var(--ink);color:var(--bg)}
+.btn.c{background:#f2f0ea;border-color:#f2f0ea;color:#1d1d1d}
+.lk{background:none;border:0;border-bottom:1px solid currentColor;color:inherit;font:700 12px Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:0 0 2px;cursor:pointer}
+.hero{position:relative;min-height:min(80vh,720px);display:flex;align-items:flex-end;color:#f2f0ea;overflow:hidden;background:linear-gradient(115deg,#2b2b2a,#6b6a66 40%,#8c8b86 56%,#4a4946)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.55) 0 22%,transparent 22% 30%,rgba(0,0,0,.35) 30% 38%,transparent 38%),radial-gradient(ellipse at 70% 30%,transparent 30%,rgba(0,0,0,.45))}
+.book{position:absolute;right:9%;top:14%;width:min(44vw,540px);aspect-ratio:1.3;background:#0c0c0c;transform:rotate(-17deg) skewX(-8deg);box-shadow:0 14px 0 -2px #e9e7e0,30px 40px 60px rgba(0,0,0,.55);display:grid;place-items:center;font-size:clamp(20px,3vw,38px);color:#d8d6cf}
+.hero .in{position:relative;padding:0 40px 56px;max-width:620px}
+.hero h1{font-size:clamp(40px,5vw,64px);line-height:1.02;margin:0 0 16px}
+.hero p{margin:0 0 26px;font-size:14px;color:rgba(242,240,234,.85);max-width:46ch}
+.row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.pg{padding:44px 40px 12px}
+.pg h1{font-size:clamp(36px,4.6vw,60px);line-height:1;margin:0 0 10px}
+.pg p.s{margin:0;color:var(--mute);font-size:13px;max-width:60ch}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:64px 40px 24px}
+.head h2{font-size:clamp(30px,3.6vw,46px);line-height:1;margin:0 0 8px}
+.head p{margin:0;font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;text-align:left;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+.pic{background:var(--tile);aspect-ratio:1/1.02;display:grid;place-items:center}
+.card:hover .pic{filter:brightness(.97)}
+.cap{padding:12px 14px 16px;font-size:12px;color:var(--mute)}
+.cap b{display:block;color:var(--ink);font-weight:500;font-size:14px;line-height:1.3;margin-top:2px}
+.o{background:var(--obj);width:46%;aspect-ratio:1;box-shadow:0 18px 22px -10px rgba(0,0,0,.28)}
+.o.t1{border-radius:16% 16% 20% 20%/12%}
+.o.t2{width:34%;aspect-ratio:.9;border-radius:4px 4px 14px 14px;position:relative}
+.o.t2::after{content:"";position:absolute;right:-26%;top:20%;width:30%;height:44%;border:5px solid var(--obj);border-left:0;border-radius:0 40% 40% 0}
+.o.t3{width:52%;aspect-ratio:.8}
+.o.t4{width:56%;clip-path:polygon(30% 0,70% 0,100% 22%,86% 40%,76% 32%,76% 100%,24% 100%,24% 32%,14% 40%,0 22%);box-shadow:none}
+.o.t5{width:50%;aspect-ratio:1.2;background:repeating-linear-gradient(90deg,transparent 0 24%,var(--tile) 24% 25%),var(--obj)}
+.o.t6{width:34%;border-radius:2px}
+.o.t7{width:60%;aspect-ratio:1.25;border-radius:12px}
+.o.t8{width:42%;aspect-ratio:.8;background:#c9b79c}
+.bar{display:flex;gap:12px;padding:20px 40px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;border-radius:999px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search],input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:0;font:inherit;font-size:14px}
+.bar input,.bar select{width:auto;min-width:180px}
+.bar output{margin-left:auto;font-size:12px;color:var(--mute)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc.s3{grid-template-columns:repeat(3,1fr)}
+.svc a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 20px;min-height:116px;display:flex;flex-direction:column;justify-content:space-between;font-size:21px}
+.svc a small{font:400 12px Onest,sans-serif;color:var(--mute)}
+.svc a:hover{background:var(--tile);opacity:1}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:0 40px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.steps li{padding:24px 28px 0 0}.steps b{font-size:26px;display:block;margin-bottom:4px}.steps p{margin:0;color:var(--mute);font-size:13px;max-width:36ch}
+.pdp{display:grid;grid-template-columns:1.1fr 1fr;border-top:1px solid var(--line);margin-top:20px}
+.gal{border-right:1px solid var(--line)}
+.main{background:var(--tile);aspect-ratio:1;display:grid;place-items:center}
+.info{padding:12px 40px 48px}
+.info h1{font-size:clamp(32px,4vw,50px);line-height:1.05;margin:6px 0 8px}
+.meta{font-size:12px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.meta .ok{color:var(--ok)}
+.price{font-size:32px;margin-bottom:16px}.price small{font:400 12px Onest,sans-serif;color:var(--mute);margin-left:8px}
+label,.lab{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin:18px 0 8px}
+.lay{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.lay button{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:11px 4px;font:inherit;font-size:13px;cursor:pointer;line-height:1.3}
+.lay button small{display:block;color:var(--mute);font-size:11px}
+.lay button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lay button[aria-pressed=true] small{color:var(--bg);opacity:.75}
+.buy{display:flex;gap:12px;margin-top:24px}
+.qty{display:flex;border:1px solid var(--ink);align-items:stretch}
+.qty button{width:38px;border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.qty output{min-width:32px;display:grid;place-items:center;font-size:14px}
+.buy .btn{flex:1}
+.note{font-size:12px;color:var(--mute);margin:12px 0 0}
+.toast{font-size:13px;margin:12px 0 0;color:var(--ok)}
+.cl{display:grid;grid-template-columns:1fr auto;gap:0 24px;padding:0 40px}
+.line{display:grid;grid-template-columns:1fr auto auto auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;color:var(--mute);font-size:12px}
+.sum{padding:24px 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.sum .t{font-size:34px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:0 40px;max-width:900px}
+.form .w{grid-column:1/-1}
+.rd{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;margin:0;font-weight:400;letter-spacing:0}
+.rd input{accent-color:var(--ink)}
+.err{color:var(--err);font-size:12px;margin:4px 0 0;min-height:1em}
+.empty{padding:40px;color:var(--mute)}
+.box{border:1px solid var(--line);padding:18px 20px;margin:0 40px 20px;max-width:900px}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:30px 40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+footer div{display:grid;gap:6px;align-content:start}
+.tel{padding:20px 40px 0;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.tel a{color:var(--ink);font-weight:500}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.grid.g4{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+header{padding:14px 20px;gap:14px}.logo{flex:1}.burger{display:block}.tools input{display:none}
+nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;gap:0;padding:4px 20px 12px;border-bottom:1px solid var(--line);z-index:9}
+nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid var(--line)}
+.hero .in{padding:0 20px 40px}.book{right:-8%;top:10%;width:70vw}
+.pg,.head{padding-left:20px;padding-right:20px}.head{padding-top:48px;flex-direction:column;align-items:flex-start}.bar{padding:16px 20px}.bar output{margin-left:0}
+.grid,.grid.g4{grid-template-columns:repeat(2,1fr)}.svc,.svc.s3{grid-template-columns:repeat(2,1fr)}.steps{margin:0 20px;grid-template-columns:1fr}
+.pdp{grid-template-columns:1fr}.gal{border-right:0}.info{padding:12px 20px 40px}.lay{grid-template-columns:repeat(3,1fr)}
+.cl,.form{padding:0 20px;grid-template-columns:1fr}.line{grid-template-columns:1fr auto;row-gap:10px}.sum{padding:20px}.box{margin:0 20px 20px}.tel,footer{padding-left:20px;padding-right:20px}.empty{padding:28px 20px}}
+@media(max-width:480px){.svc,.svc.s3{grid-template-columns:1fr}.buy{flex-wrap:wrap}.buy .btn{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--bg:#f6f3ed;--tile:#ece6dc;--obj:#fffdfa;--ink:#29231e;--mute:#756d64;--line:#ded5c9;--ok:#405b49;--err:#b3261e}
+:root:not([data-theme="light"]){--bg:#f6f3ed;--tile:#ece6dc;--obj:#fffdfa;--ink:#29231e;--mute:#756d64;--line:#ded5c9;--ok:#405b49;--err:#b3261e;color-scheme:light}
+body{background:var(--bg)}
+.proto{background:#344b3d;color:#fff;font-size:11px;letter-spacing:.035em;padding:7px 12px}
+header{background:rgba(246,243,237,.96);border-color:var(--line);backdrop-filter:blur(12px)}
+header>.logo,header>nav,header>.tools,header nav a,header .tools a{color:#29231e!important;opacity:1}
+.logo{font-size:25px;letter-spacing:.025em}
+nav{gap:20px}nav a[aria-current=page]{border-color:#9c7853}
+.tools form{margin:0}.tools input{width:112px;min-width:0;padding:5px 0;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink)}
+.btn{border-color:#342d26;border-radius:2px;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px);opacity:1}.btn.f{background:#344b3d;border-color:#344b3d;color:white}.btn.f:hover{background:#26392e}
+.btn.c{background:#f6f3ed;border-color:#f6f3ed;color:#29231e}
+.hero{min-height:min(78vh,700px);align-items:center;color:#29231e;background:linear-gradient(105deg,#efe7dc 0%,#eee6db 48%,#e5d9ca 100%)}
+.hero::before{background:radial-gradient(ellipse at 75% 40%,rgba(255,255,255,.4),transparent 46%)}
+.hero .in{max-width:58%;padding:64px 0 64px 5.3vw;z-index:1}
+.hero h1{font-size:clamp(48px,6.2vw,82px);max-width:12ch;line-height:.96;letter-spacing:-.025em}
+.hero p{color:#635b52;font-size:15px;max-width:43ch}
+.book{right:8%;top:12%;width:min(43vw,560px);aspect-ratio:1.08;transform:rotate(2deg);overflow:hidden;border:12px solid #fffdfa;border-radius:3px;background:#fffdfa;box-shadow:0 34px 70px rgba(54,41,27,.2),0 8px 16px rgba(54,41,27,.12);display:block}
+.book img{display:block;width:100%;height:100%;object-fit:cover}
+.book span{position:absolute;left:0;right:0;bottom:0;padding:25px 18px 17px;background:linear-gradient(transparent,rgba(30,24,20,.72));font-size:26px;color:white;letter-spacing:.03em}
+.head{padding-top:72px}.head h2{letter-spacing:-.02em}
+.grid{border-color:var(--line)}
+.card{background:#fbfaf7;border-color:var(--line);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.card:hover{opacity:1;transform:translateY(-3px);box-shadow:0 12px 28px rgba(45,35,25,.09)}
+.pic{aspect-ratio:1.08;background:#ece6dc;display:block;overflow:hidden}
+.product-photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .product-photo{transform:scale(1.045)}
+.cap{padding:14px 15px 18px;font-size:11px;letter-spacing:.11em;text-transform:uppercase}
+.cap b{font:500 20px/1.12 Cormorant,Georgia,serif;letter-spacing:0;text-transform:none;margin-top:6px}
+.main{position:relative;overflow:hidden;aspect-ratio:1.02;background:var(--tile)}
+.main .product-photo{position:absolute;inset:0}
+.info{padding:28px 4vw 48px}
+.info h1{font-size:clamp(38px,4.6vw,60px);letter-spacing:-.02em}
+.price{color:#344b3d}
+.lay button[aria-pressed=true]{background:#344b3d}
+.svc a{background:#fbfaf7;transition:background .18s}
+.svc a:hover{background:#eee6dc}
+.book-feature{display:grid;grid-template-columns:1.1fr .9fr;max-width:1240px;margin:12px 40px 0;background:#eee7dc;overflow:hidden}
+.book-feature img{display:block;width:100%;height:100%;min-height:310px;object-fit:cover}
+.book-copy{padding:clamp(24px,5vw,64px);align-self:center}
+.book-copy h2{font-size:clamp(32px,4vw,48px);line-height:1.02;margin:0 0 12px}
+.book-copy p{color:#635b52;max-width:38ch;margin:0}
+.steps li{padding-top:25px}.steps b{color:#344b3d;font-size:28px}
+footer{background:#f0ece5;border-color:var(--line);margin-top:88px}
+@media(max-width:900px){.hero{min-height:620px;align-items:flex-end}.hero .in{max-width:75%;padding:0 20px 36px}.hero h1{font-size:clamp(43px,9vw,64px);max-width:13ch}.book{right:-4%;top:7%;width:58vw;height:45vw;max-height:310px;border-width:8px}.hero p{max-width:37ch}}
+@media(max-width:600px){.hero{min-height:690px;align-items:flex-end}.book{width:72vw;height:58vw;right:8%;top:8%}.hero .in{max-width:100%;padding:0 20px 34px}.hero h1{font-size:46px}.hero p{font-size:14px;max-width:40ch}.head{padding-top:54px}.cap b{font-size:18px}.info{padding-top:18px}}
+@media(max-width:700px){.book-feature{grid-template-columns:1fr;margin:10px 20px 0}.book-feature img{min-height:0;aspect-ratio:1.25}.book-copy{padding:28px 24px}}
+</style>
+</head>
+<body>
+<div class="proto">Демонстрационные фотографии · интерактивный прототип · заказы пока не отправляются</div>
+<header>
+<a class="logo serif" href="#home">MIG STUDIO</a>
+<nav id="nav" aria-label="Основная навигация">
+<a href="#catalog" data-r="catalog">Каталог</a><a href="#services" data-r="services">Фотоуслуги</a><a href="#photobook" data-r="photobook">Фотокниги</a><a href="#catalog" data-t="gift">Фотоподарки</a><a href="#contacts" data-r="contacts">Контакты</a>
+</nav>
+<div class="tools">
+<form id="sf" role="search"><input type="search" id="sq" placeholder="Поиск" aria-label="Поиск по каталогу"></form>
+<a href="https://mig-studio.com.ua/register">Кабинет</a>
+<a href="#cart" id="cartlink">Корзина (0)</a>
+<button class="burger" id="bg" aria-expanded="false" aria-controls="nav">Меню</button>
+</div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+<div><span class="serif" style="font-size:22px;color:var(--ink)">MIG STUDIO</span><span>Фотоателье в Киеве</span><a href="https://www.instagram.com/fotoateliemig/">Instagram</a></div>
+<div><a href="#catalog">Каталог</a><a href="#services">Фотоуслуги</a><a href="https://mig-studio.com.ua/index/dostavka_i_oplata/0-378">Доставка и оплата</a></div>
+<div><a href="#contacts">Контакты</a><a href="https://mig-studio.com.ua/index/0-887">Политика конфиденциальности</a><a href="https://mig-studio.com.ua/">Текущий сайт</a></div>
+</footer>
+<script>
+(function(){
+var B="https://mig-studio.com.ua/",$=function(s){return document.querySelector(s)},app=$("#app");
+var PHOTO={"1635":["photo-album.jpg","Открытая фотокнига с семейными фотографиями"],"1955":["printed-album.jpg","Печатные фотографии и камера"],"1634":["mug-studio.jpg","Керамическая кружка в светлой студии"],"1393":["white-mug.jpg","Белая керамическая кружка"],"1633":["photobook-open.jpg","Разворот фотокниги с фотографиями"],"1636":["shirts.jpg","Ряд белых футболок на деревянных вешалках"],"1644":["printed-album.jpg","Печатные фотографии и камера"],"1646":["photo-album.jpg","Коллекция памятных снимков"],"1637":["printed-album.jpg","Печатные фотографии"],"1590":["photobook-open.jpg","Фотография в печатном альбоме"],"1653":["photo-album.jpg","Фотокнига на светлом фоне"],"1649":["printed-album.jpg","Печатные фотографии на столе"],"1645":["photo-album.jpg","Семейные фотографии в альбоме"],"1647":["photobook-open.jpg","Разворот фотокниги"]};
+var P=[[1635,"Подушки с фотографиями","Подушки","fotopodushka",580],[1955,"Подушки с пайетками","Подушки","podushka-payetka"],[1634,"Кружка Хамелеон","Кружки","chameleon_mug"],[1393,"Кружки белые и цветные","Кружки","kruzhka-s-foto"],[1633,"Фотопечать на холсте","Холсты","print-na-holste"],[1636,"Футболки с принтами","Футболки","futbolki-s-printami"],[1644,"Пазлы с фото","Пазлы","pazl"],[1646,"Наборы магнитов","Магниты","nabori_magnitov"],[1637,"Фотомагниты","Магниты","fotomagnit"],[1590,"Коврик для мыши","Аксессуары","kovrik-s-foto"],[1653,"Фото на дереве","Дерево","cvetnoe-foto-na-dereve"],[1649,"Календарь с фото","Календари","kalendar-s-foto"],[1645,"Фотокалендарь на магните","Календари","fotokalendar-magnit"],[1647,"Кристаллы с фото","Кристаллы","kristally-s-foto"]];
+var SH=[["Метроград (Бессарабка)","metrograd/0-969"],["Левобережная","kontakty_levoberezna/0-910"],["Шулявская","shuljavskaja/0-893"],["Золотые Ворота","franko/0-961"],["Лукьяновская","kontakty_fotoatele_lukjanovskaja/0-3"],["Троещина","kontakty_troesshina/0-928"]];
+var SV=[["Фото на документы","Паспорт, виза, права","foto_na_dokumenty/0-190"],["Печать фото","Лаборатория","pechat_foto/0-69"],["Реставрация","Старые снимки","restavracija_fotografij/0-63"],["Оцифровка видео","DVD и MP4","ocifrovka_video_v_dvd_ocifrovka_videokasset_v_kieve/0-101"],["Сканирование","Документы и фото","skanirovanie/0-454"],["Фотосъёмка","Портрет, свадьба, предметы","fotosemka/0-164"],["Ламинирование","Документы","laminirovanie/0-458"],["Фото на памятник","Керамика и металл","fotokeramika/0-163"],["Дизайнерские услуги","Коллаж, фотомонтаж","dizajnerskie_uslugi/0-55"],["Широкоформатная печать","А2, А1, А0","shirokoformatnaja_fotopechat/0-898"],["Фотоальбомы","","fotoalbomy/0-950"],["Фоторамки","","fotoramki/0-949"]];
+var SZ=[["35х35 см. Одностороняя белая",0],["35х35 Двухстороняя",100],["40х40 Односторонняя белая",50],["40х40 Двухсторонняя",170],["40х40 Односторонняя синяя",50],["40х40 Односторонняя красная",50],["40х40 Односторонняя бежевая",50],["40х40 Односторонняя черная",50],["40х40 Односторонняя фиолетовая",50],["40х40 Односторонняя желтая",50],["40х40 Односторонняя салатовая",50],["40х40 Односторонняя розовая",50],["45х45 см. Красная с Укр. орнаментом",5]];
+var LY=[["1 фото",0,""],["1М",0,"из 4 фото"],["2М",0,"из 9 фото"],["3М",0,"из 16 фото"],["4М",60],["5М",55],["6М",45],["7М",50],["8М",60],["9М",60],["10М",65],["11М",50],["12М",80]];
+var TY=["Подушки","Кружки","Холсты","Футболки","Пазлы","Магниты","Аксессуары","Дерево","Календари","Кристаллы"],SHP=["t1","t1","t2","t2","t3","t4","t5","t6","t6","t7","t8","t3","t6","t6"];
+var cart=[],last=null,cat={t:"",q:"",s:"a"};
+try{cart=JSON.parse(localStorage.getItem("mig_cart")||"[]")}catch(e){cart=[]}
+function save(){try{localStorage.setItem("mig_cart",JSON.stringify(cart))}catch(e){}$("#cartlink").textContent="Корзина ("+cart.reduce(function(a,l){return a+l.qty},0)+")"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rub(n){return n.toLocaleString("ru-RU")+" грн"}
+function url(p){return B+"shop/"+p[0]+"/desc/"+p[3]}
+function photo(p,cls){var x=PHOTO[p[0]]||PHOTO["1635"];return'<img class="product-photo '+(cls||'')+'" src="assets/'+x[0]+'" alt="'+x[1]+'" loading="lazy">'}
+function card(p,i){return'<a class="card" href="#product-'+p[0]+'"><div class="pic">'+photo(p,'')+'</div><div class="cap">'+p[2]+'<b>'+p[1]+'</b>'+(p[4]?"от "+rub(p[4]):"Цена на странице товара")+'</div></a>'}
+function pgHead(t,s){return'<div class="pg"><h1 class="serif" tabindex="-1" id="h1">'+t+'</h1>'+(s?'<p class="s">'+s+'</p>':"")+'</div>'}
+function sec(t,s,a){return'<div class="head"><div><h2 class="serif">'+t+'</h2>'+(s?'<p>'+s+'</p>':"")+'</div>'+(a||"")+'</div>'}
+var V={};
+V.home=function(){return'<section class="hero"><div class="book"><img src="assets/photobook-open.jpg" alt="Фотокнига с фотографиями на развороте"><span class="serif">Ваши истории — на страницах</span></div><div class="in"><h1 class="serif" tabindex="-1" id="h1">Памятные моменты — ближе</h1><p>Фотокниги и подарки с вашими снимками: для дома, семьи и тех, кому хочется подарить что-то личное.</p><div class="row"><a class="btn f" href="#catalog">Выбрать подарок</a><a class="lk" href="#photobook">О фотокнигах</a></div></div></section>'
++sec("Фотоподарки","Популярные товары каталога.",'<a class="btn" href="#catalog">Смотреть все</a>')+'<div class="grid">'+P.slice(0,10).map(card).join("")+'</div>'
++sec("Как заказать")+'<ol class="steps"><li><b class="serif">Выберите товар</b><p>Размер, цвет и вариант макета на странице товара.</p></li><li><b class="serif">Приложите фото</b><p>Загрузите фотографии при оформлении заказа.</p></li><li><b class="serif">Получите заказ</b><p>Самовывоз в Киеве или доставка по Украине.</p></li></ol>'
++sec("Фотоуслуги","Всё, что ателье делает кроме подарков.",'<a class="btn" href="#services">Все услуги</a>')+'<div class="svc">'+SV.slice(0,8).map(function(s){return'<a class="serif" href="'+B+'index/'+s[2]+'">'+s[0]+'<small>'+s[1]+'</small></a>'}).join("")+'</div>'
++sec("Ателье в Киеве","Консультации по телефону в будни с 9 до 18.",'<a class="btn" href="#contacts">Контакты</a>')+'<div class="svc s3">'+SH.map(function(s){return'<a class="serif" href="'+B+'index/'+s[1]+'">'+s[0]+'</a>'}).join("")+'</div>'};
+V.catalog=function(){return pgHead("Каталог","Товары магазина. Откройте товар, чтобы выбрать параметры и добавить его в корзину.")
++'<div class="bar"><div class="chips" id="chips"></div></div><div class="bar" style="padding-top:0"><input type="search" id="cq" placeholder="Найти товар" aria-label="Найти товар"><select id="cs" aria-label="Сортировка"><option value="a">По алфавиту, А–Я</option><option value="z">По алфавиту, Я–А</option><option value="p">Сначала с ценой</option></select><output id="co" aria-live="polite"></output></div><div class="grid" id="cg"></div>'};
+function drawCat(){var ch=$("#chips");if(!ch)return;ch.innerHTML="";["Все"].concat(TY).forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.setAttribute("aria-pressed",(t==="Все"?"":t)===cat.t);b.onclick=function(){cat.t=t==="Все"?"":t;drawCat()};ch.appendChild(b)});
+var q=cat.q.toLowerCase(),r=P.filter(function(p){return(!cat.t||p[2]===cat.t)&&(!q||p[1].toLowerCase().indexOf(q)>-1||p[2].toLowerCase().indexOf(q)>-1)});
+r.sort(function(a,b){return cat.s==="p"?(b[4]||0)-(a[4]||0)||a[1].localeCompare(b[1],"ru"):cat.s==="z"?b[1].localeCompare(a[1],"ru"):a[1].localeCompare(b[1],"ru")});
+$("#cg").innerHTML=r.length?r.map(card).join(""):'<div class="empty" style="grid-column:1/-1">Ничего не найдено. Измените запрос или выберите «Все».</div>';
+$("#co").textContent="Товаров: "+r.length;$("#cq").value=cat.q;$("#cs").value=cat.s}
+V.product=function(id){var p=P.filter(function(x){return x[0]==id})[0];if(!p)return V.nf();var pil=id==1635;
+var opts=pil?'<label for="sz">Выбрать подушку</label><select id="sz">'+SZ.map(function(s,i){return'<option value="'+i+'">'+s[0]+(s[1]?" (+"+s[1]+" грн)":"")+'</option>'}).join("")+'</select><div class="lab" id="ll">Вариант макета</div><div class="lay" id="ly" role="group" aria-labelledby="ll">'+LY.map(function(l,i){return'<button type="button" data-l="'+i+'" aria-pressed="'+(i===0)+'">'+l[0]+'<small>'+(l[2]||(l[1]?"+"+l[1]+" грн":"бесплатно"))+'</small></button>'}).join("")+'</div>':'<p class="note">Размеры, варианты и цены этого товара задаются на странице товара на сайте. В корзину он попадёт без цены.</p>';
+return'<div class="pg" style="padding-bottom:0"><p class="s"><a href="#home">Главная</a> / <a href="#catalog">Каталог</a> / '+esc(p[2])+'</p></div><div class="pdp"><div class="gal"><div class="main">'+photo(p,'')+'</div></div><div class="info"><h1 class="serif" tabindex="-1" id="h1">'+p[1]+'</h1><div class="meta"><span>Производитель: Фотоателье Миг</span><span class="ok">Есть в наличии</span></div><div class="price serif"><span id="pt">'+(p[4]?rub(p[4]):"Цена на сайте")+'</span><small id="pc"></small></div>'+opts
++'<div class="buy"><div class="qty"><button type="button" id="pm" aria-label="Уменьшить">−</button><output id="pq" aria-live="polite">1</output><button type="button" id="pp" aria-label="Увеличить">+</button></div><button type="button" class="btn f" id="add">Добавить в корзину</button></div><div id="tt" class="toast" role="status"></div><p class="note"><a class="lk" href="'+url(p)+'">Страница товара на сайте</a></p></div></div>'};
+function bindProduct(id){var p=P.filter(function(x){return x[0]==id})[0];if(!p)return;var pil=id==1635,li=0,q=1;
+function unit(){return pil?p[4]+SZ[$("#sz").value][1]+LY[li][1]:null}
+function upd(){$("#pq").textContent=q;if(unit()!==null){$("#pt").textContent=rub(unit()*q);$("#pc").textContent=q>1?rub(unit())+" × "+q:""}}
+if(pil){$("#sz").onchange=upd;$("#ly").onclick=function(e){var b=e.target.closest("[data-l]");if(!b)return;li=+b.dataset.l;[].forEach.call($("#ly").children,function(c){c.setAttribute("aria-pressed",c===b)});upd()}}
+$("#pm").onclick=function(){if(q>1){q--;upd()}};$("#pp").onclick=function(){q++;upd()};
+$("#add").onclick=function(){var o=pil?SZ[$("#sz").value][0]+", макет "+LY[li][0]:"",k=id+"|"+o,l=cart.filter(function(x){return x.k===k})[0];
+if(l)l.qty+=q;else cart.push({k:k,id:id,n:p[1],o:o,u:unit(),qty:q});save();$("#tt").innerHTML="Добавлено в корзину. <a class='lk' href='#cart'>Перейти в корзину</a>"};upd()}
+V.cart=function(){if(!cart.length)return pgHead("Корзина")+'<div class="empty">В корзине пока ничего нет.<div style="margin-top:18px"><a class="btn f" href="#catalog">Перейти в каталог</a></div></div>';
+var t=0,np=0;return pgHead("Корзина","Количество можно менять, товар можно удалить.")+'<div style="padding:12px 40px 0" class="cl2">'+cart.map(function(l,i){if(l.u===null)np++;else t+=l.u*l.qty;
+return'<div class="line"><div><a href="#product-'+l.id+'">'+esc(l.n)+'</a><small>'+esc(l.o||"Параметры уточняются")+'</small></div><div class="qty"><button type="button" data-q="'+i+'" data-d="-1" aria-label="Уменьшить">−</button><output>'+l.qty+'</output><button type="button" data-q="'+i+'" data-d="1" aria-label="Увеличить">+</button></div><div>'+(l.u===null?"Цена уточняется":rub(l.u*l.qty))+'</div><button type="button" class="lk" data-rm="'+i+'">Удалить</button></div>'}).join("")+'</div><div class="sum"><div><div class="t serif">'+rub(t)+'</div>'+(np?'<p class="note">Без учёта '+np+' поз. с неуказанной ценой: их стоимость уточнит ателье.</p>':"")+'</div><div class="row"><a class="lk" href="#catalog">Продолжить покупки</a><a class="btn f" href="#checkout">Оформить заказ</a></div></div>'};
+V.checkout=function(){if(!cart.length)return V.cart();return pgHead("Оформление заказа","Укажите контакты и способ получения.")+'<form id="ck" class="form" novalidate><div><label for="nm">Имя</label><input id="nm" type="text" autocomplete="name"><p class="err" id="e1"></p></div><div><label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel"><p class="err" id="e2"></p></div><div class="w"><label for="em">Электронная почта (необязательно)</label><input id="em" type="email" autocomplete="email"></div>'
++'<div class="w"><div class="lab">Получение</div><label class="rd"><input type="radio" name="dl" value="pick" checked>Самовывоз из ателье</label><label class="rd"><input type="radio" name="dl" value="ship">Доставка по Украине</label></div>'
++'<div class="w" id="pk"><label for="st">Ателье</label><select id="st">'+SH.map(function(s){return'<option>'+s[0]+'</option>'}).join("")+'</select></div><div class="w" id="sp" hidden><label for="ad">Город и адрес доставки</label><input id="ad" type="text" autocomplete="street-address"><p class="err" id="e3"></p></div>'
++'<div class="w"><label for="fl">Фотографии для печати</label><input id="fl" type="file" multiple><p class="note" id="fn">Можно приложить архив или несколько файлов.</p></div><div class="w"><label for="cm">Комментарий к заказу</label><textarea id="cm" rows="3"></textarea></div>'
++'<div class="w"><p class="note">Способы оплаты описаны на странице <a class="lk" href="'+B+'index/dostavka_i_oplata/0-378">«Доставка и оплата»</a>.</p><div class="row" style="margin:16px 0 0"><button class="btn f" type="submit">Подтвердить заказ</button><a class="lk" href="#cart">Вернуться в корзину</a></div></div></form>'};
+function bindCheckout(){var f=$("#ck");if(!f)return;[].forEach.call(f.querySelectorAll("[name=dl]"),function(r){r.onchange=function(){var s=f.querySelector("[name=dl]:checked").value==="ship";$("#sp").hidden=!s;$("#pk").hidden=s}});
+$("#fl").onchange=function(){$("#fn").textContent=this.files.length?"Выбрано файлов: "+this.files.length+" ("+[].map.call(this.files,function(x){return x.name}).slice(0,3).join(", ")+(this.files.length>3?"…":"")+")":"Можно приложить архив или несколько файлов."};
+f.onsubmit=function(e){e.preventDefault();var ok=true,n=$("#nm").value.trim(),p=$("#ph").value.replace(/\D/g,""),s=f.querySelector("[name=dl]:checked").value==="ship",a=$("#ad").value.trim();
+$("#e1").textContent=n?"":"Укажите имя";$("#e2").textContent=p.length>=10?"":"Укажите телефон, не меньше 10 цифр";$("#e3").textContent=!s||a?"":"Укажите город и адрес";
+if(!n||p.length<10||(s&&!a)){var b=f.querySelector(".err:not(:empty)");if(b)b.previousElementSibling.focus();return}
+last={n:n,p:$("#ph").value,d:s?"Доставка: "+a:"Самовывоз: "+$("#st").value,items:cart.slice(),t:cart.reduce(function(x,l){return x+(l.u===null?0:l.u*l.qty)},0)};cart=[];save();go("done")}}
+V.done=function(){if(!last)return V.home();return pgHead("Заказ не отправлен","Это прототип: в рабочей версии заказ создастся в магазине.")+'<div class="box"><p><b>'+esc(last.n)+'</b>, '+esc(last.p)+'<br>'+esc(last.d)+'</p>'+last.items.map(function(l){return'<p style="margin:6px 0">'+esc(l.n)+(l.o?" ("+esc(l.o)+")":"")+" × "+l.qty+" — "+(l.u===null?"цена уточняется":rub(l.u*l.qty))+'</p>'}).join("")+'<p><b>Итого: '+rub(last.t)+'</b></p></div><div class="row" style="padding:0 40px"><a class="btn f" href="#catalog">В каталог</a><a class="lk" href="#home">На главную</a></div>'};
+V.services=function(){return pgHead("Фотоуслуги","Все услуги ателье. Подробности и цены на страницах текущего сайта.")+'<div class="svc" style="margin-top:24px">'+SV.map(function(s){return'<a class="serif" href="'+B+'index/'+s[2]+'">'+s[0]+'<small>'+s[1]+'</small></a>'}).join("")+'</div>'};
+V.photobook=function(){return pgHead("Фотокниги","Бережно соберите любимые кадры в книгу, к которой хочется возвращаться.")+'<div class="book-feature"><img src="assets/photo-album.jpg" alt="Открытая фотокнига с памятными фотографиями" loading="lazy"><div class="book-copy"><h2 class="serif">История, которую можно перелистывать</h2><p>Размеры, материалы и цены смотрите на странице фотокниги. Ателье поможет подготовить макет и подобрать оформление.</p></div></div><div class="row" style="padding:20px 40px 0"><a class="btn f" href="'+B+'index/fotokniga/0-4">Цена и описание</a><a class="lk" href="'+B+'index/videoobzor_fotoknigi/0-1092">Видеообзор</a><a class="lk" href="'+B+'index/oformlenie_fotoknigi_ili_alboma/0-70">Оформление фотокниги</a></div>'+sec("Заявка")+'<form id="pb" class="form" novalidate><div><label for="bn">Имя</label><input id="bn" type="text"><p class="err" id="b1"></p></div><div><label for="bp">Телефон</label><input id="bp" type="tel"><p class="err" id="b2"></p></div><div class="w"><label for="bc">Что хотите заказать</label><textarea id="bc" rows="3"></textarea></div><div class="w"><button class="btn f" type="submit">Отправить заявку</button></div></form>'};
+function bindPb(){var f=$("#pb");if(!f)return;f.onsubmit=function(e){e.preventDefault();var n=$("#bn").value.trim(),p=$("#bp").value.replace(/\D/g,"");$("#b1").textContent=n?"":"Укажите имя";$("#b2").textContent=p.length>=10?"":"Укажите телефон, не меньше 10 цифр";
+if(n&&p.length>=10)f.outerHTML='<div class="box"><b>Заявка не отправлена: это прототип.</b><p class="note">В рабочей версии она придёт в ателье.</p><a class="lk" href="#home">На главную</a></div>'}}
+V.contacts=function(){return pgHead("Контакты","Консультации по телефону в будни с 9 до 18.")+'<div class="svc s3" style="margin-top:24px">'+SH.map(function(s){return'<a class="serif" href="'+B+'index/'+s[1]+'">'+s[0]+'<small>Адрес и часы работы на сайте</small></a>'}).join("")+'</div><div class="tel"><a href="tel:+380443327072">+380 44 332 70 72</a><a href="tel:+380993605611">+380 99 360 56 11</a><a href="tel:+380960115048">+380 96 011 50 48</a></div>'};
+V.nf=function(){return pgHead("Страница не найдена")+'<div class="empty">Такой страницы нет. <a class="lk" href="#home">На главную</a></div>'};
+function go(h){if(location.hash==="#"+h)route();else location.hash=h}
+function route(){var h=location.hash.slice(1)||"home",m=h.match(/^product-(\d+)$/),k=m?"product":h;if(!V[k]||k==="nf")k="nf";app.innerHTML=V[k](m?m[1]:null);
+if(k==="catalog"){drawCat();$("#cq").oninput=function(){cat.q=this.value;drawCat();$("#cq").focus()};$("#cs").onchange=function(){cat.s=this.value;drawCat()}}
+if(k==="product")bindProduct(m[1]);if(k==="checkout")bindCheckout();if(k==="photobook")bindPb();
+[].forEach.call(document.querySelectorAll("nav a"),function(a){var r=a.dataset.r;if(r&&r===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+$("#nav").classList.remove("open");$("#bg").setAttribute("aria-expanded","false");window.scrollTo(0,0);var t=$("#h1");if(t)t.focus({preventScroll:true})}
+app.addEventListener("click",function(e){var b=e.target.closest("[data-q],[data-rm]");if(!b)return;
+if(b.dataset.rm!==undefined)cart.splice(+b.dataset.rm,1);else{var l=cart[+b.dataset.q];l.qty=Math.max(1,l.qty+(+b.dataset.d))}save();route()});
+$("#sf").onsubmit=function(e){e.preventDefault();cat.q=$("#sq").value.trim();cat.t="";$("#sq").value="";go("catalog");if(location.hash==="#catalog")route()};
+document.querySelector("[data-t=gift]").onclick=function(){cat.q="";cat.t=""};
+$("#bg").onclick=function(){var o=$("#nav").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+window.addEventListener("hashchange",route);save();route();
+})();
+</script>
+</body>
+</html>
